@@ -1,0 +1,43 @@
+{
+  "configVersion": "v3",
+  "app": {
+    "appId": 1098801,
+    "appName": "Composed",
+    "appType": "watchface",
+    "version": { "code": 1, "name": "1.0.0" },
+    "icon": "icon.png",
+    "vender": "rhosiqs",
+    "description": "Composed: dark data watch face for Amazfit Bip 6"
+  },
+  "permissions": [
+    "data:user.hd.step",
+    "data:user.hd.heart_rate",
+    "data:user.hd.calorie",
+    "data:user.hd.stress",
+    "data:user.hd.pai",
+    "data:user.hd.sleep"
+  ],
+  "runtime": {
+    "apiVersion": { "compatible": "4.2", "target": "4.2", "minVersion": "4.2" }
+  },
+  "targets": {
+    "bip6": {
+      "module": {
+        "watchface": { "path": "watchface/index", "main": 1, "editable": 0, "lockscreen": 1 }
+      },
+      "platforms": [
+        { "name": "Amazfit Bip 6", "deviceSource": 9765120 },
+        { "name": "Amazfit Bip 6", "deviceSource": 9765121 },
+        { "name": "Amazfit Bip 6", "deviceSource": 10158337 }
+      ],
+      "designWidth": 390
+    }
+  },
+  "i18n": {
+    "en-US": { "appName": "Composed" },
+    "zh-TW": { "appName": "Composed" },
+    "zh-CN": { "appName": "Composed" }
+  },
+  "defaultLanguage": "en-US",
+  "debug": false
+}

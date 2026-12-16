@@ -1,0 +1,16 @@
+{
+  "name": "bip6-composed-watchface",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Custom Zepp OS watch face for Amazfit Bip 6 (Zepp OS 5, API_LEVEL 4.2)",
+  "scripts": {
+    "assets": "node tools/render-assets.cjs",
+    "build": "zeus build",
+    "preview": "zeus preview"
+  },
+  "devDependencies": {
+    "@zeppos/device-types": "^4.0.0",
+    "@zeppos/zeus-cli": "^1.10.3",
+    "lucide-static": "^1.93.0"
+  }
+}
