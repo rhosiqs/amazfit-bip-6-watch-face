@@ -26,7 +26,7 @@ const FONT_FACES = ['500 12px "IBM Plex Mono"', '400 12px "IBM Plex Mono"', '500
 
 // Colors from the design (composed design system + Terry's per-icon colors)
 const C = {
-  ink: '#0B0B0C', text: '#EDEBE7', dim: '#D4D1CB', mute: '#8A8781', mute2: '#A9A6A0', off: '#6E6B66',
+  ink: '#080808', statusDim: '#55534F', text: '#EDEBE7', dim: '#D4D1CB', mute: '#8A8781', mute2: '#A9A6A0', off: '#6E6B66',
   amber: '#D6A64A', aod: '#A9A6A0', aodDate: '#8A8781',
 }
 
@@ -214,7 +214,14 @@ function moonSvg(i, n) {
   W.lowRight = r1(M.lohi.x + 3 * mono12)
   W.slashX = W.lowRight
   W.highX = r1(W.slashX + 3 * mono12)
-  await page.evaluate(({ W, base }) => {
+  await page.evaluate(({ W, base, dim }) => {
+    // Lock and DND stay on the face as dimmed icons; IMG_STATUS lays the lit icon on top when active.
+    for (const k of ['lock', 'dnd']) {
+      const e = document.querySelector(`[data-k="${k}"]`)
+      e.dataset.stroke = e.getAttribute('stroke')
+      e.setAttribute('stroke', dim)
+      e.removeAttribute('data-dyn')
+    }
     document.querySelectorAll('[data-dyn]').forEach((e) => { e.style.visibility = 'hidden' })
     const s = document.createElement('span')
     s.textContent = ' / '
@@ -224,7 +231,7 @@ function moonSvg(i, n) {
     i.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'
     s.appendChild(i)
     s.style.top = (base - i.getBoundingClientRect().top) + 'px'
-  }, { W, base: M.lohi.base })
+  }, { W, base: M.lohi.base, dim: C.statusDim })
   await page.screenshot({ path: path.join(IMG, 'bg.png'), clip: { x: 0, y: 0, width: 390, height: 450 } })
 
   // Design icons that move with their numbers (steps, heart rate) or toggle (lock, DND)
@@ -233,6 +240,7 @@ function moonSvg(i, n) {
     for (const k of ['stepsIcon', 'hrIcon', 'lock', 'dnd']) {
       const e = document.querySelector(`[data-k="${k}"]`).cloneNode(true)
       e.removeAttribute('style')
+      if (e.dataset.stroke) e.setAttribute('stroke', e.dataset.stroke)
       o[k] = e.outerHTML
     }
     return o
@@ -241,8 +249,10 @@ function moonSvg(i, n) {
   await svgShot(page, path.join(IMG, 'icon/hr.png'), iconMarkup.hrIcon, 26, 26)
   await svgShot(page, path.join(IMG, 'status/lock.png'), iconMarkup.lock, 15, 15)
   await svgShot(page, path.join(IMG, 'status/dnd.png'), iconMarkup.dnd, 15, 15)
-  // Bluetooth disconnected: covers the blue BT glyph baked into the background
-  await svgShot(page, path.join(IMG, 'status/bt_off.png'), lucide('bluetooth-off', C.off, 15, 2), 15, 15, C.ink)
+  // Bluetooth disconnected: white BT glyph on a red badge (19x19, drawn 2px up-left of the
+  // 15x15 icon) that covers the blue connected-state glyph baked into the background
+  await svgShot(page, path.join(IMG, 'status/bt_off.png'),
+    `<svg width="19" height="19" viewBox="0 0 19 19"><rect width="19" height="19" rx="5" fill="#D23F3A"></rect><g transform="translate(3 3)">${lucide('bluetooth', '#FFFFFF', 13, 2.3)}</g></svg>`, 19, 19)
 
   // Battery icon, 21 fill levels (0, 5, ... 100 %); red at 10 % and below
   for (let lv = 0; lv <= 20; lv++) {
@@ -279,7 +289,7 @@ function moonSvg(i, n) {
 
   // Press-feedback images for the tap zones (subtle light overlay in the tile's shape)
   async function pressImg(name, w, h, r) {
-    await svgShot(page, path.join(IMG, `click/${name}.png`), `<svg width="${w}" height="${h}"><rect width="${w}" height="${h}" rx="${r}" fill="#FFFFFF" fill-opacity="0.10"></rect></svg>`, w, h)
+    await svgShot(page, path.join(IMG, `click/${name}.png`), `<svg width="${w}" height="${h}"><rect width="${w}" height="${h}" rx="${r}" fill="#FFFFFF" fill-opacity="0"></rect></svg>`, w, h)
     return `images/click/${name}.png`
   }
 

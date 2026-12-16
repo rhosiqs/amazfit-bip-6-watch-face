@@ -147,7 +147,7 @@ WatchFace({
 
     // ------------------------------------------------------------ status bar
     const st = L.status
-    UI.createWidget(UI.widget.IMG_STATUS, { x: st.bt[0], y: st.bt[1], type: UI.system_status.DISCONNECT, src: 'images/status/bt_off.png', show_level: NORMAL })
+    UI.createWidget(UI.widget.IMG_STATUS, { x: st.bt[0] - 2, y: st.bt[1] - 2, type: UI.system_status.DISCONNECT, src: 'images/status/bt_off.png', show_level: NORMAL })
     UI.createWidget(UI.widget.IMG_STATUS, { x: st.lock[0], y: st.lock[1], type: UI.system_status.LOCK, src: 'images/status/lock.png', show_level: NORMAL })
     UI.createWidget(UI.widget.IMG_STATUS, { x: st.dnd[0], y: st.dnd[1], type: UI.system_status.DISTURB, src: 'images/status/dnd.png', show_level: NORMAL })
 
@@ -289,7 +289,7 @@ WatchFace({
     }
     function drawStress() {
       const v = safe(() => stress.getCurrent().value, 0)
-      center(lines.stress, [['m17', v > 0 ? String(v) : '--']], L.stress.cx, L.stress.base)
+      center(lines.stress, [['m17', v >= 1 && v <= 100 ? String(v) : '--']], L.stress.cx, L.stress.base)
     }
     function drawPai() {
       const d = safe(() => pai.getToday(), 0)
