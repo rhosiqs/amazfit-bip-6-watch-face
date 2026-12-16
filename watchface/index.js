@@ -234,18 +234,27 @@ WatchFace({
       aodDate: Line(12, AOD),
     }
 
-    const time = new Time()
-    const battery = new Battery()
-    const step = new Step()
-    const heart = new HeartRate()
-    const calorie = new Calorie()
-    const stress = new Stress()
-    const pai = new Pai()
-    const sleep = new Sleep()
+    // A sensor that is missing or not permitted must not stop the rest of the face.
+    const make = (S) => {
+      try {
+        return new S()
+      } catch (e) {
+        return null
+      }
+    }
+    const time = make(Time)
+    const battery = make(Battery)
+    const step = make(Step)
+    const heart = make(HeartRate)
+    const calorie = make(Calorie)
+    const stress = make(Stress)
+    const pai = make(Pai)
+    const sleep = make(Sleep)
 
     const center = (line, segs, cx, base) => line.draw(segs, cx - measure(segs) / 2, base)
 
     function drawDate() {
+      if (!time) return
       const y = time.getFullYear()
       const m = time.getMonth() // 1-12
       const d = time.getDate()
@@ -299,14 +308,14 @@ WatchFace({
       center(lines.sleep, segs, L.sleep.cx, L.sleep.base)
     }
     function drawAll() {
-      drawBattery()
-      drawDate()
-      drawSteps()
-      drawHeart()
-      drawStress()
-      drawPai()
-      drawCal()
-      drawSleep()
+      const fns = [drawBattery, drawDate, drawSteps, drawHeart, drawStress, drawPai, drawCal, drawSleep]
+      for (let i = 0; i < fns.length; i++) {
+        try {
+          fns[i]()
+        } catch (e) {
+          console.log('draw failed: ' + e)
+        }
+      }
     }
     drawAll()
 
@@ -331,6 +340,11 @@ WatchFace({
       if (type === undefined) continue
       UI.createWidget(UI.widget.IMG_CLICK, { x: z.x, y: z.y, w: z.w, h: z.h, src: z.src, type, show_level: NORMAL })
     }
+  },
+
+  // The watch-face runtime calls build() (not initView) when the face is created.
+  build() {
+    this.initView()
   },
 
   onInit() {},
