@@ -26,7 +26,7 @@ const FONT_FACES = ['500 12px "IBM Plex Mono"', '400 12px "IBM Plex Mono"', '500
 
 // Colors from the design (composed design system + Terry's per-icon colors)
 const C = {
-  ink: '#0B0B0C', text: '#EDEBE7', dim: '#D4D1CB', mute: '#8A8781', mute2: '#A9A6A0', off: '#6E6B66',
+  ink: '#080808', statusDim: '#55534F', text: '#EDEBE7', dim: '#D4D1CB', mute: '#8A8781', mute2: '#A9A6A0', off: '#6E6B66',
   amber: '#D6A64A', aod: '#A9A6A0', aodDate: '#8A8781',
 }
 
@@ -172,7 +172,7 @@ const WEATHER = [
   ['moon', NIGHT], // 28 sunny night
 ]
 
-function moonSvg(i, n) {
+function moonSvg(i, n, size) {
   // i = 0 new moon ... n/2 full ... n-1 thin waning crescent (northern hemisphere view)
   const p = i / n
   const k = (1 - Math.cos(2 * Math.PI * p)) / 2 // lit fraction
@@ -182,7 +182,7 @@ function moonSvg(i, n) {
   const gib = k > 0.5
   const innerSweep = waxing ? (gib ? 1 : 0) : (gib ? 0 : 1)
   const lit = k < 0.02 ? '' : `<path d="M12 3a9 9 0 0 ${outerSweep} 0 18a${rx} 9 0 0 ${innerSweep} 0-18Z" fill="#D7D3F5" stroke="none"></path>`
-  return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D7D3F5" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle>${lit}</svg>`
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="#D7D3F5" stroke-width="1.6"><circle cx="12" cy="12" r="9"></circle>${lit}</svg>`
 }
 
 // ---------------------------------------------------------------- main
@@ -202,29 +202,42 @@ function moonSvg(i, n) {
   await loadFonts(page)
 
   // glyph advance of IBM Plex Mono 500 12px is 0.6em = 7.2px
-  const mono12 = 7.2
+  // glyph advance of IBM Plex Mono 500 is 0.6em; the low/high text is 15px
+  const mono12 = 0.6 * 15
   const wt = M.weatherTile
-  // Weather uses system-bound TEXT_IMG widgets, so positions are fixed. They match the
-  // design for the usual 1-2 digit temperatures: low is right-aligned so "12°" starts
-  // where the design puts it; " / " and the high follow.
+  // Weather uses system-bound TEXT_IMG widgets, so positions are fixed and can't follow the
+  // value. They are placed so the widest values ("-12°" and "-15° / -3°") still fit inside
+  // the tile without touching: high ends at the tile's inner edge, low is right-aligned
+  // before " / ", and icon + temperature move left from the design spot only as far as needed.
+  const big = 0.6 * 28 // temperature glyph advance (Plex Mono 28px)
   const W = {} // weather layout (data-bound widgets, fixed positions)
-  W.iconX = Math.round(M.weatherIcon.x)
+  const inner = wt.x + wt.w - 14
+  W.highX = r1(inner - 4 * mono12)
+  W.slashX = r1(W.highX - 3 * mono12)
+  W.lowRight = W.slashX
+  const tempX = Math.min(Math.round(M.temp.x), Math.floor(W.lowRight - 4 * mono12 - 6 - 4 * big))
+  const shift = M.temp.x - tempX
+  W.tempX = tempX
+  W.iconX = Math.round(M.weatherIcon.x - shift)
   W.iconY = Math.round(M.weatherIcon.y)
-  W.tempX = Math.round(M.temp.x)
-  W.lowRight = r1(M.lohi.x + 3 * mono12)
-  W.slashX = W.lowRight
-  W.highX = r1(W.slashX + 3 * mono12)
-  await page.evaluate(({ W, base }) => {
+  await page.evaluate(({ W, base, dim }) => {
+    // Lock and DND stay on the face as dimmed icons; IMG_STATUS lays the lit icon on top when active.
+    for (const k of ['lock', 'dnd']) {
+      const e = document.querySelector(`[data-k="${k}"]`)
+      e.dataset.stroke = e.getAttribute('stroke')
+      e.setAttribute('stroke', dim)
+      e.removeAttribute('data-dyn')
+    }
     document.querySelectorAll('[data-dyn]').forEach((e) => { e.style.visibility = 'hidden' })
     const s = document.createElement('span')
     s.textContent = ' / '
-    s.style.cssText = `position:absolute;left:${W.slashX}px;top:0;white-space:pre;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;line-height:16px;color:#8A8781`
+    s.style.cssText = `position:absolute;left:${W.slashX}px;top:0;white-space:pre;font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:500;line-height:19px;color:#8A8781`
     document.body.appendChild(s)
     const i = document.createElement('i')
     i.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'
     s.appendChild(i)
     s.style.top = (base - i.getBoundingClientRect().top) + 'px'
-  }, { W, base: M.lohi.base })
+  }, { W, base: M.lohi.base, dim: C.statusDim })
   await page.screenshot({ path: path.join(IMG, 'bg.png'), clip: { x: 0, y: 0, width: 390, height: 450 } })
 
   // Design icons that move with their numbers (steps, heart rate) or toggle (lock, DND)
@@ -233,36 +246,43 @@ function moonSvg(i, n) {
     for (const k of ['stepsIcon', 'hrIcon', 'lock', 'dnd']) {
       const e = document.querySelector(`[data-k="${k}"]`).cloneNode(true)
       e.removeAttribute('style')
+      if (e.dataset.stroke) e.setAttribute('stroke', e.dataset.stroke)
       o[k] = e.outerHTML
     }
     return o
   })
-  await svgShot(page, path.join(IMG, 'icon/steps.png'), iconMarkup.stepsIcon, 24, 24)
-  await svgShot(page, path.join(IMG, 'icon/hr.png'), iconMarkup.hrIcon, 26, 26)
-  await svgShot(page, path.join(IMG, 'status/lock.png'), iconMarkup.lock, 15, 15)
-  await svgShot(page, path.join(IMG, 'status/dnd.png'), iconMarkup.dnd, 15, 15)
-  // Bluetooth disconnected: covers the blue BT glyph baked into the background
-  await svgShot(page, path.join(IMG, 'status/bt_off.png'), lucide('bluetooth-off', C.off, 15, 2), 15, 15, C.ink)
+  const SI = Math.round(M.stepsIcon.w), HI = Math.round(M.hrIcon.w), STI = Math.round(M.bt.w)
+  await svgShot(page, path.join(IMG, 'icon/steps.png'), iconMarkup.stepsIcon, SI, SI)
+  await svgShot(page, path.join(IMG, 'icon/hr.png'), iconMarkup.hrIcon, HI, HI)
+  await svgShot(page, path.join(IMG, 'status/lock.png'), iconMarkup.lock, STI, STI)
+  await svgShot(page, path.join(IMG, 'status/dnd.png'), iconMarkup.dnd, STI, STI)
+  // Bluetooth disconnected: white BT glyph on a red badge (icon + 4px, drawn 2px up-left of
+  // the icon) that covers the blue connected-state glyph baked into the background
+  const BB = STI + 4
+  await svgShot(page, path.join(IMG, 'status/bt_off.png'),
+    `<svg width="${BB}" height="${BB}" viewBox="0 0 ${BB} ${BB}"><rect width="${BB}" height="${BB}" rx="6" fill="#D23F3A"></rect><g transform="translate(3 3)">${lucide('bluetooth', '#FFFFFF', BB - 6, 2.3)}</g></svg>`, BB, BB)
 
   // Battery icon, 21 fill levels (0, 5, ... 100 %); red at 10 % and below
+  const BI = [Math.round(M.batteryIcon.w), Math.round(M.batteryIcon.h)]
   for (let lv = 0; lv <= 20; lv++) {
     const col = lv <= 2 ? '#F0605A' : '#8BD36A'
     const fw = r1((16 * lv) / 20)
     const fill = fw > 0 ? `<rect x="3.5" y="4.5" width="${fw}" height="7" rx="1.2" fill="${col}" stroke="none"></rect>` : ''
     await svgShot(page, path.join(IMG, `battery/${lv}.png`),
-      `<svg width="29" height="18" viewBox="0 0 26 16" fill="none" stroke="${col}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="2" width="21" height="12" rx="3"></rect><path d="M24.5 6.5v3"></path>${fill}</svg>`, 29, 18)
+      `<svg width="${BI[0]}" height="${BI[1]}" viewBox="0 0 26 16" fill="none" stroke="${col}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="2" width="21" height="12" rx="3"></rect><path d="M24.5 6.5v3"></path>${fill}</svg>`, BI[0], BI[1])
   }
   // Weather (29) and moon phase (29) level images
-  for (let i = 0; i < WEATHER.length; i++) await svgShot(page, path.join(IMG, `weather/${i}.png`), lucide(WEATHER[i][0], WEATHER[i][1]), 24, 24)
-  for (let i = 0; i < 29; i++) await svgShot(page, path.join(IMG, `moon/${i}.png`), moonSvg(i, 29), 26, 26)
+  const WI = Math.round(M.weatherIcon.w), MI = Math.round(M.moon.w)
+  for (let i = 0; i < WEATHER.length; i++) await svgShot(page, path.join(IMG, `weather/${i}.png`), lucide(WEATHER[i][0], WEATHER[i][1], WI), WI, WI)
+  for (let i = 0; i < 29; i++) await svgShot(page, path.join(IMG, `moon/${i}.png`), moonSvg(i, 29, MI), MI, MI)
 
   // Weekday row, Sunday first. IMG_WEEK wants Monday..Sunday.
   const letters = ['S', 'M', 'T', 'W', 'T', 'F', 'S']
-  const WEEK_CLIP = { x: 185, y: 8, w: 137, h: 26 } // in date-svg coordinates
+  const WEEK_CLIP = { x: 204, y: 10, w: 154, h: 30 } // in date-svg coordinates
   for (let d = 0; d < 7; d++) {
     const sunIdx = (d + 1) % 7 // Monday(0)->1 ... Sunday(6)->0
-    const t = letters.map((L, i) => `<text x="${200 + 19 * i - WEEK_CLIP.x}" y="${27 - WEEK_CLIP.y}" text-anchor="middle" fill="${i === sunIdx ? C.text : C.mute}" style="font-family: Inter, sans-serif; font-size: 14px; font-weight: 600">${L}</text>`).join('')
-    const u = `<rect x="${200 + 19 * sunIdx - 6 - WEEK_CLIP.x}" y="${31 - WEEK_CLIP.y}" width="12" height="2" rx="1" fill="${C.amber}"></rect>`
+    const t = letters.map((L, i) => `<text x="${218 + 21 * i - WEEK_CLIP.x}" y="${31 - WEEK_CLIP.y}" text-anchor="middle" fill="${i === sunIdx ? C.text : C.mute}" style="font-family: Inter, sans-serif; font-size: 16px; font-weight: 600">${L}</text>`).join('')
+    const u = `<rect x="${218 + 21 * sunIdx - 7 - WEEK_CLIP.x}" y="${36 - WEEK_CLIP.y}" width="14" height="2" rx="1" fill="${C.amber}"></rect>`
     await page.setContent(`<html><head>${FONT_LINK}<style>body{margin:0;background:transparent}</style></head><body><svg width="${WEEK_CLIP.w}" height="${WEEK_CLIP.h}" style="display:block;overflow:visible">${t}${u}</svg></body></html>`)
     await loadFonts(page)
     await page.screenshot({ path: path.join(IMG, `week/${d}.png`), omitBackground: true, clip: { x: 0, y: 0, width: WEEK_CLIP.w, height: WEEK_CLIP.h } })
@@ -270,16 +290,16 @@ function moonSvg(i, n) {
   // AM / PM stack (active amber, inactive grey)
   for (const which of ['am', 'pm']) {
     const ac = (k) => (k === which ? C.amber : C.off)
-    await page.setContent(`<html><head>${FONT_LINK}<style>body{margin:0;background:transparent}</style></head><body><svg width="24" height="40" style="display:block;overflow:visible">
-      <text x="2" y="14" textLength="19" lengthAdjust="spacingAndGlyphs" fill="${ac('am')}" style="font-family: Inter, sans-serif; font-size: 12px; font-weight: 600">AM</text>
-      <text x="2" y="34" textLength="19" lengthAdjust="spacingAndGlyphs" fill="${ac('pm')}" style="font-family: Inter, sans-serif; font-size: 12px; font-weight: 600">PM</text></svg></body></html>`)
+    await page.setContent(`<html><head>${FONT_LINK}<style>body{margin:0;background:transparent}</style></head><body><svg width="28" height="48" style="display:block;overflow:visible">
+      <text x="2" y="16" textLength="24" lengthAdjust="spacingAndGlyphs" fill="${ac('am')}" style="font-family: Inter, sans-serif; font-size: 15px; font-weight: 600">AM</text>
+      <text x="2" y="40" textLength="24" lengthAdjust="spacingAndGlyphs" fill="${ac('pm')}" style="font-family: Inter, sans-serif; font-size: 15px; font-weight: 600">PM</text></svg></body></html>`)
     await loadFonts(page)
-    await page.screenshot({ path: path.join(IMG, `time/${which}.png`), omitBackground: true, clip: { x: 0, y: 0, width: 24, height: 40 } })
+    await page.screenshot({ path: path.join(IMG, `time/${which}.png`), omitBackground: true, clip: { x: 0, y: 0, width: 28, height: 48 } })
   }
 
   // Press-feedback images for the tap zones (subtle light overlay in the tile's shape)
   async function pressImg(name, w, h, r) {
-    await svgShot(page, path.join(IMG, `click/${name}.png`), `<svg width="${w}" height="${h}"><rect width="${w}" height="${h}" rx="${r}" fill="#FFFFFF" fill-opacity="0.10"></rect></svg>`, w, h)
+    await svgShot(page, path.join(IMG, `click/${name}.png`), `<svg width="${w}" height="${h}"><rect width="${w}" height="${h}" rx="${r}" fill="#FFFFFF" fill-opacity="0"></rect></svg>`, w, h)
     return `images/click/${name}.png`
   }
 
@@ -299,27 +319,27 @@ function moonSvg(i, n) {
   const inter = (size, weight) => ({ family: 'Inter', size, weight })
   const plex = (size) => ({ family: "'IBM Plex Mono'", size, weight: 500 })
 
-  const timeSx = 234 / (await widthOf(nunito(92, 600), '10:08'))
-  const secSx = 44 / (await widthOf(nunito(34, 600), '42'))
+  const timeSx = 256 / (await widthOf(nunito(112, 600), '10:08'))
+  const secSx = 52 / (await widthOf(nunito(40, 600), '42'))
   const aodSx = 250 / (await widthOf(nunito(88, 500), '10:08'))
-  const dateSx = 163 / (await widthOf(inter(26, 600), 'Dec 16, 2026'))
+  const dateSx = 186 / (await widthOf(inter(30, 600), 'Dec 16, 2026'))
 
   const F = {}
-  F.time = await renderFont(page, 'time', { ...nunito(92, 600), color: C.text, lh: 120, sx: timeSx, uniform: true, pad: 0, tokens: [...D, ':'] })
-  F.sec = await renderFont(page, 'sec', { ...nunito(34, 600), color: C.amber, lh: 46, sx: secSx, uniform: true, pad: 0, tokens: D })
+  F.time = await renderFont(page, 'time', { ...nunito(112, 600), color: C.text, lh: 146, sx: timeSx, uniform: true, pad: 0, tokens: [...D, ':'] })
+  F.sec = await renderFont(page, 'sec', { ...nunito(40, 600), color: C.amber, lh: 54, sx: secSx, uniform: true, pad: 0, tokens: D })
   F.aod = await renderFont(page, 'aod', { ...nunito(88, 500), color: C.aod, lh: 116, sx: aodSx, uniform: true, pad: 0, tokens: [...D, ':'] })
-  F.date = await renderFont(page, 'date', { ...inter(26, 600), color: C.text, lh: 34, sx: dateSx, tokens: [...D, ...MONTHS, ' '] })
-  F.dateG = await renderFont(page, 'dateG', { ...inter(26, 600), color: C.mute2, lh: 34, sx: dateSx, tokens: [...D, ',', ' '] })
+  F.date = await renderFont(page, 'date', { ...inter(30, 600), color: C.text, lh: 40, sx: dateSx, tokens: [...D, ...MONTHS, ' '] })
+  F.dateG = await renderFont(page, 'dateG', { ...inter(30, 600), color: C.mute2, lh: 40, sx: dateSx, tokens: [...D, ',', ' '] })
   F.aodDate = await renderFont(page, 'aodDate', { ...inter(22, 600), color: C.aodDate, lh: 28, ls: '0.02em', tokens: [...D, ...MONTHS, ...DAYS, ',', ' '] })
-  F.st = await renderFont(page, 'st', { ...plex(12), color: C.dim, lh: 16, uniform: true, pad: 0, tokens: [...D, ':', '--:--'] })
-  F.batt = await renderFont(page, 'batt', { ...inter(16, 400), color: C.text, lh: 20, tokens: [...D, '%', '-'] })
-  F.m22 = await renderFont(page, 'm22', { ...plex(22), color: C.dim, lh: 26, tokens: [...D, ',', '°', '-', ' '] })
-  F.m22u = await renderFont(page, 'm22u', { ...plex(22), color: C.dim, lh: 26, uniform: true, pad: 0, tokens: [...D, '°', '-', '--'] })
-  F.m32 = await renderFont(page, 'm32', { ...plex(32), color: C.dim, lh: 36, tokens: [...D, '-'] })
-  F.bpm = await renderFont(page, 'bpm', { ...inter(10, 600), color: C.mute, lh: 12, ls: '0.08em', tokens: ['BPM'] })
-  F.m17 = await renderFont(page, 'm17', { ...plex(17), color: C.dim, lh: 20, tokens: [...D, '-'] })
-  F.m11 = await renderFont(page, 'm11', { ...plex(11), color: C.mute, lh: 14, tokens: [...D, '/', 'h', 'm', ' '] })
-  F.m12g = await renderFont(page, 'm12g', { ...plex(12), color: C.mute, lh: 16, uniform: true, pad: 0, tokens: [...D, '°', '-', '--'] })
+  F.st = await renderFont(page, 'st', { ...plex(15), color: C.dim, lh: 20, uniform: true, pad: 0, tokens: [...D, ':', '--:--'] })
+  F.batt = await renderFont(page, 'batt', { ...inter(18, 400), color: C.text, lh: 24, tokens: [...D, '%', '-'] })
+  F.m22 = await renderFont(page, 'm22', { ...plex(26), color: C.dim, lh: 30, tokens: [...D, ',', '°', '-', ' '] })
+  F.m22u = await renderFont(page, 'm22u', { ...plex(28), color: C.dim, lh: 32, uniform: true, pad: 0, tokens: [...D, '°', '-', '--'] })
+  F.m32 = await renderFont(page, 'm32', { ...plex(40), color: C.dim, lh: 44, tokens: [...D, '-'] })
+  F.bpm = await renderFont(page, 'bpm', { ...inter(12, 600), color: C.mute, lh: 14, ls: '0.08em', tokens: ['BPM'] })
+  F.m17 = await renderFont(page, 'm17', { ...plex(21), color: C.dim, lh: 25, tokens: [...D, '-'] })
+  F.m11 = await renderFont(page, 'm11', { ...plex(13), color: C.mute, lh: 16, tokens: [...D, '/', 'h', 'm', ' '] })
+  F.m12g = await renderFont(page, 'm12g', { ...plex(15), color: C.mute, lh: 19, uniform: true, pad: 0, tokens: [...D, '°', '-', '--'] })
 
   // 4. Layout numbers (screen px; device design width is 390 so px() is 1:1)
   const R = Math.round
@@ -328,7 +348,7 @@ function moonSvg(i, n) {
   L.time = {
     hx: R(M.time.ax), hy: yFor('time', M.time.base),
     sx: R(M.seconds.ax - 2 * F.sec.g['0'][1]), sy: yFor('sec', M.seconds.base),
-    ampmX: R(M.am.ax - 2), ampmY: R(M.am.base - 14),
+    ampmX: R(M.am.ax - 2), ampmY: R(M.am.base - 16),
   }
   L.aod = {
     hx: R(A.time.ax - (4 * F.aod.g['0'][1] + F.aod.g[':'][1]) / 2), hy: yFor('aod', A.time.base),
@@ -338,13 +358,13 @@ function moonSvg(i, n) {
   L.week = { x: R(M.dateSvg.x + WEEK_CLIP.x), y: R(M.dateSvg.y + WEEK_CLIP.y) }
   L.status = {
     bt: [R(M.bt.x), R(M.bt.y)], lock: [R(M.lock.x), R(M.lock.y)], dnd: [R(M.dnd.x), R(M.dnd.y)],
-    rise: { x: R(M.sunrise.x), y: yFor('st', M.sunrise.base), w: 44 },
-    set: { x: R(M.sunset.x), y: yFor('st', M.sunset.base), w: 44 },
+    rise: { x: R(M.sunrise.x), y: yFor('st', M.sunrise.base), w: 46 },
+    set: { x: R(M.sunset.x), y: yFor('st', M.sunset.base), w: 46 },
     battIcon: [R(M.batteryIcon.x), R(M.batteryIcon.y)],
-    batt: { right: r1(M.batteryGroup.x + M.batteryGroup.w), gap: 5, iconY: R(M.batteryIcon.y), base: r1(M.battery.base) },
+    batt: { iw: BI[0], ih: BI[1], right: r1(M.batteryGroup.x + M.batteryGroup.w), gap: 5, iconY: R(M.batteryIcon.y), base: r1(M.battery.base) },
   }
-  L.steps = { cx: r1(M.stepsTile.x + M.stepsTile.w / 2), iconY: R(M.stepsIcon.y), gap: 8, base: r1(M.steps.base) }
-  L.hr = { cx: r1(M.hrTile.x + M.hrTile.w / 2), iconY: R(M.hrIcon.y), gap: 10, base: r1(M.hr.base), bpmBase: r1(M.bpm.base), bpmW: F.bpm.g.BPM[0] }
+  L.steps = { icon: SI, cx: r1(M.stepsTile.x + M.stepsTile.w / 2), iconY: R(M.stepsIcon.y), gap: 8, base: r1(M.steps.base) }
+  L.hr = { icon: HI, cx: r1(M.hrTile.x + M.hrTile.w / 2), iconY: R(M.hrIcon.y), gap: 10, base: r1(M.hr.base), bpmBase: r1(M.bpm.base), bpmW: F.bpm.g.BPM[0] }
   const tileCx = (t) => r1(M[t].x + M[t].w / 2)
   L.stress = { cx: tileCx('stressTile'), base: r1(M.stress.base) }
   L.pai = { cx: tileCx('paiTile'), base: r1(M.pai.base) }
@@ -352,14 +372,14 @@ function moonSvg(i, n) {
   L.sleep = { cx: tileCx('sleepTile'), base: r1(M.sleep.base) }
   L.weather = {
     iconX: W.iconX, iconY: W.iconY,
-    temp: { x: W.tempX, y: yFor('m22u', M.temp.base), w: 64 },
-    low: { x: Math.round(W.lowRight) - 40, y: yFor('m12g', M.lohi.base), w: 40 },
-    high: { x: R(W.highX), y: yFor('m12g', M.lohi.base), w: 40 },
+    temp: { x: W.tempX, y: yFor('m22u', M.temp.base), w: 76 },
+    low: { x: Math.round(W.lowRight) - 50, y: yFor('m12g', M.lohi.base), w: 50 },
+    high: { x: R(W.highX), y: yFor('m12g', M.lohi.base), w: 50 },
   }
   L.moon = [R(M.moon.x), R(M.moon.y)]
 
   // Tap zones -> built-in pages (IMG_CLICK data types)
-  const zone = async (name, type, b, r = 12, padY = 0) => ({
+  const zone = async (name, type, b, r = 14, padY = 0) => ({
     name, type, x: R(b.x), y: R(b.y - padY), w: R(b.w), h: R(b.h + 2 * padY),
     src: await pressImg(name, R(b.w), R(b.h + 2 * padY), r),
   })

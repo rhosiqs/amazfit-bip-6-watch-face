@@ -80,7 +80,9 @@ let face = null
 vm.runInNewContext(loadModule(path.join(ROOT, 'watchface/index.js')), {
   __UI: UI, __SENSORS: sensors, __GEN: gen, WatchFace: (f) => { face = f }, console, isNaN, Math, String, Object,
 })
-face.initView()
+// Call the same lifecycle hook the watch calls.
+if (typeof face.build !== 'function') throw new Error('WatchFace has no build(): the watch would draw nothing')
+face.build()
 
 // ---------------------------------------------------------------- emulate system widgets
 const { FONTS } = gen

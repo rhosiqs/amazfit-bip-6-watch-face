@@ -147,7 +147,7 @@ WatchFace({
 
     // ------------------------------------------------------------ status bar
     const st = L.status
-    UI.createWidget(UI.widget.IMG_STATUS, { x: st.bt[0], y: st.bt[1], type: UI.system_status.DISCONNECT, src: 'images/status/bt_off.png', show_level: NORMAL })
+    UI.createWidget(UI.widget.IMG_STATUS, { x: st.bt[0] - 2, y: st.bt[1] - 2, type: UI.system_status.DISCONNECT, src: 'images/status/bt_off.png', show_level: NORMAL })
     UI.createWidget(UI.widget.IMG_STATUS, { x: st.lock[0], y: st.lock[1], type: UI.system_status.LOCK, src: 'images/status/lock.png', show_level: NORMAL })
     UI.createWidget(UI.widget.IMG_STATUS, { x: st.dnd[0], y: st.dnd[1], type: UI.system_status.DISTURB, src: 'images/status/dnd.png', show_level: NORMAL })
 
@@ -218,9 +218,9 @@ WatchFace({
     })
 
     // ------------------------------------------------------------ JS-drawn values
-    const battIcon = UI.createWidget(UI.widget.IMG, { x: 0, y: st.batt.iconY, w: 29, h: 18, src: 'images/battery/20.png', show_level: NORMAL })
-    const stepsIcon = UI.createWidget(UI.widget.IMG, { x: 0, y: L.steps.iconY, w: 24, h: 24, src: 'images/icon/steps.png', show_level: NORMAL })
-    const hrIcon = UI.createWidget(UI.widget.IMG, { x: 0, y: L.hr.iconY, w: 26, h: 26, src: 'images/icon/hr.png', show_level: NORMAL })
+    const battIcon = UI.createWidget(UI.widget.IMG, { x: 0, y: st.batt.iconY, w: st.batt.iw, h: st.batt.ih, src: 'images/battery/20.png', show_level: NORMAL })
+    const stepsIcon = UI.createWidget(UI.widget.IMG, { x: 0, y: L.steps.iconY, w: L.steps.icon, h: L.steps.icon, src: 'images/icon/steps.png', show_level: NORMAL })
+    const hrIcon = UI.createWidget(UI.widget.IMG, { x: 0, y: L.hr.iconY, w: L.hr.icon, h: L.hr.icon, src: 'images/icon/hr.png', show_level: NORMAL })
     const lines = {
       batt: Line(4, NORMAL),
       date: Line(12, NORMAL),
@@ -234,18 +234,27 @@ WatchFace({
       aodDate: Line(12, AOD),
     }
 
-    const time = new Time()
-    const battery = new Battery()
-    const step = new Step()
-    const heart = new HeartRate()
-    const calorie = new Calorie()
-    const stress = new Stress()
-    const pai = new Pai()
-    const sleep = new Sleep()
+    // A sensor that is missing or not permitted must not stop the rest of the face.
+    const make = (S) => {
+      try {
+        return new S()
+      } catch (e) {
+        return null
+      }
+    }
+    const time = make(Time)
+    const battery = make(Battery)
+    const step = make(Step)
+    const heart = make(HeartRate)
+    const calorie = make(Calorie)
+    const stress = make(Stress)
+    const pai = make(Pai)
+    const sleep = make(Sleep)
 
     const center = (line, segs, cx, base) => line.draw(segs, cx - measure(segs) / 2, base)
 
     function drawDate() {
+      if (!time) return
       const y = time.getFullYear()
       const m = time.getMonth() // 1-12
       const d = time.getDate()
@@ -257,30 +266,30 @@ WatchFace({
     function drawBattery() {
       const v = Math.max(0, Math.min(100, Math.round(safe(() => battery.getCurrent(), 0))))
       const segs = [['batt', v + '%']]
-      const x0 = st.batt.right - measure(segs) - st.batt.gap - 29
-      battIcon.setProperty(UI.prop.MORE, { x: Math.round(x0), y: st.batt.iconY, w: 29, h: 18, src: 'images/battery/' + Math.round(v / 5) + '.png' })
-      lines.batt.draw(segs, x0 + 29 + st.batt.gap, st.batt.base)
+      const x0 = st.batt.right - measure(segs) - st.batt.gap - st.batt.iw
+      battIcon.setProperty(UI.prop.MORE, { x: Math.round(x0), y: st.batt.iconY, w: st.batt.iw, h: st.batt.ih, src: 'images/battery/' + Math.round(v / 5) + '.png' })
+      lines.batt.draw(segs, x0 + st.batt.iw + st.batt.gap, st.batt.base)
     }
     function drawSteps() {
       const txt = fmtThousands(safe(() => step.getCurrent(), 0))
       const segs = [['m22', txt]]
-      const total = 24 + L.steps.gap + measure(segs)
+      const total = L.steps.icon + L.steps.gap + measure(segs)
       const x0 = L.steps.cx - total / 2
-      stepsIcon.setProperty(UI.prop.MORE, { x: Math.round(x0), y: L.steps.iconY, w: 24, h: 24, src: 'images/icon/steps.png' })
-      lines.steps.draw(segs, x0 + 24 + L.steps.gap, L.steps.base)
+      stepsIcon.setProperty(UI.prop.MORE, { x: Math.round(x0), y: L.steps.iconY, w: L.steps.icon, h: L.steps.icon, src: 'images/icon/steps.png' })
+      lines.steps.draw(segs, x0 + L.steps.icon + L.steps.gap, L.steps.base)
     }
     function drawHeart() {
       const v = safe(() => heart.getLast(), 0)
       const segs = [['m32', v > 0 ? String(v) : '--']]
-      const total = 26 + L.hr.gap + measure(segs) + L.hr.gap + L.hr.bpmW
+      const total = L.hr.icon + L.hr.gap + measure(segs) + L.hr.gap + L.hr.bpmW
       const x0 = L.hr.cx - total / 2
-      hrIcon.setProperty(UI.prop.MORE, { x: Math.round(x0), y: L.hr.iconY, w: 26, h: 26, src: 'images/icon/hr.png' })
-      const end = lines.hr.draw(segs, x0 + 26 + L.hr.gap, L.hr.base)
+      hrIcon.setProperty(UI.prop.MORE, { x: Math.round(x0), y: L.hr.iconY, w: L.hr.icon, h: L.hr.icon, src: 'images/icon/hr.png' })
+      const end = lines.hr.draw(segs, x0 + L.hr.icon + L.hr.gap, L.hr.base)
       lines.bpm.draw([['bpm', 'BPM']], end + L.hr.gap, L.hr.bpmBase)
     }
     function drawStress() {
       const v = safe(() => stress.getCurrent().value, 0)
-      center(lines.stress, [['m17', v > 0 ? String(v) : '--']], L.stress.cx, L.stress.base)
+      center(lines.stress, [['m17', v >= 1 && v <= 100 ? String(v) : '--']], L.stress.cx, L.stress.base)
     }
     function drawPai() {
       const d = safe(() => pai.getToday(), 0)
@@ -299,14 +308,14 @@ WatchFace({
       center(lines.sleep, segs, L.sleep.cx, L.sleep.base)
     }
     function drawAll() {
-      drawBattery()
-      drawDate()
-      drawSteps()
-      drawHeart()
-      drawStress()
-      drawPai()
-      drawCal()
-      drawSleep()
+      const fns = [drawBattery, drawDate, drawSteps, drawHeart, drawStress, drawPai, drawCal, drawSleep]
+      for (let i = 0; i < fns.length; i++) {
+        try {
+          fns[i]()
+        } catch (e) {
+          console.log('draw failed: ' + e)
+        }
+      }
     }
     drawAll()
 
@@ -331,6 +340,11 @@ WatchFace({
       if (type === undefined) continue
       UI.createWidget(UI.widget.IMG_CLICK, { x: z.x, y: z.y, w: z.w, h: z.h, src: z.src, type, show_level: NORMAL })
     }
+  },
+
+  // The watch-face runtime calls build() (not initView) when the face is created.
+  build() {
+    this.initView()
   },
 
   onInit() {},
