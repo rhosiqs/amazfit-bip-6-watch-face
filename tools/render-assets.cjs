@@ -317,24 +317,26 @@ function moonSvg(i, n, size) {
   F.date = await renderFont(page, 'date', { ...inter(30, 600), color: C.text, lh: 40, sx: dateSx, tokens: [...D, ...MONTHS, ' '] })
   F.dateG = await renderFont(page, 'dateG', { ...inter(30, 600), color: C.mute2, lh: 40, sx: dateSx, tokens: [...D, ',', ' '] })
   F.aodDate = await renderFont(page, 'aodDate', { ...inter(36, 600), color: C.aodDate, lh: 46, ls: '0.02em', tokens: [...D, ...MONTHS, ...DAYS, ',', ' '] })
-  F.st = await renderFont(page, 'st', { ...plex(17), color: C.dim, lh: 21, uniform: true, pad: 0, tokens: [...D, ':', '--:--'] })
+  F.st = await renderFont(page, 'st', { ...plex(20), color: C.dim, lh: 24, uniform: true, pad: 0, tokens: [...D, ':', '--:--'] })
   // Battery % shares the icon's color: green >= 25 %, orange 10-24 %, red < 10 %
   F.batt = await renderFont(page, 'batt', { ...inter(18, 400), color: C.battG, lh: 24, tokens: [...D, '%', '-'] })
   F.battO = await renderFont(page, 'battO', { ...inter(18, 400), color: C.battO, lh: 24, tokens: [...D, '%', '-'] })
   F.battR = await renderFont(page, 'battR', { ...inter(18, 400), color: C.battR, lh: 24, tokens: [...D, '%', '-'] })
   F.m22 = await renderFont(page, 'm22', { ...plex(26), color: C.dim, lh: 30, tokens: [...D, ',', '°', '-', ' '] })
-  F.m22u = await renderFont(page, 'm22u', { ...plex(26), color: C.dim, lh: 30, uniform: true, pad: 0, tokens: [...D, '°', '-', '--'] })
+  F.m22u = await renderFont(page, 'm22u', { ...plex(28), color: C.dim, lh: 32, uniform: true, pad: 0, tokens: [...D, '°', '-', '--'] })
   F.m32 = await renderFont(page, 'm32', { ...plex(40), color: C.dim, lh: 44, tokens: [...D, '-'] })
   F.bpm = await renderFont(page, 'bpm', { ...inter(14, 600), color: C.mute2, lh: 16, ls: '0.08em', tokens: ['BPM'] })
   F.m17 = await renderFont(page, 'm17', { ...plex(21), color: C.dim, lh: 25, tokens: [...D, '-'] })
   F.m11 = await renderFont(page, 'm11', { ...plex(15), color: C.mute2, lh: 18, tokens: [...D, '/', 'h', 'm', ' '] })
-  F.m12g = await renderFont(page, 'm12g', { ...plex(17), color: C.mute2, lh: 21, uniform: true, pad: 0, tokens: [...D, '°', '-', '--'] })
+  // weather low (grey) and high (light)
+  F.m12g = await renderFont(page, 'm12g', { ...plex(20), color: C.mute2, lh: 24, uniform: true, pad: 0, tokens: [...D, '°', '-', '--'] })
+  F.m12h = await renderFont(page, 'm12h', { ...plex(20), color: C.dim, lh: 24, uniform: true, pad: 0, tokens: [...D, '°', '-', '--'] })
 
   // Narrow minus for the temperature: the design reserves 3 glyphs ("18°"), so a full-width
   // Plex minus would push "-5°" into high/low. An 8px bar keeps -1..-9 inside the reserve.
   {
-    const f = F.m22u, y = r1(f.b - 0.30 * 26)
-    await svgShot(page, path.join(IMG, 'f/m22u/minus.png'), `<svg width="11" height="${f.h}"><rect x="1.5" y="${y - 1.2}" width="8" height="2.4" rx="0.8" fill="${C.dim}"></rect></svg>`, 11, f.h)
+    const f = F.m22u, y = r1(f.b - 0.30 * 28)
+    await svgShot(page, path.join(IMG, 'f/m22u/minus.png'), `<svg width="11" height="${f.h}"><rect x="1.5" y="${y - 1.2}" width="9" height="2.6" rx="0.8" fill="${C.dim}"></rect></svg>`, 11, f.h)
     f.minus = 'images/f/m22u/minus.png'
   }
 
@@ -355,8 +357,8 @@ function moonSvg(i, n, size) {
   L.week = { x: R(M.dateSvg.x + WEEK_CLIP.x), y: R(M.dateSvg.y + WEEK_CLIP.y) }
   L.status = {
     bt: [R(M.bt.x), R(M.bt.y)], lock: [R(M.lock.x), R(M.lock.y)], dnd: [R(M.dnd.x), R(M.dnd.y)],
-    rise: { x: R(M.sunrise.x), y: yFor('st', M.sunrise.base), w: 56 },
-    set: { x: R(M.sunset.x), y: yFor('st', M.sunset.base), w: 56 },
+    rise: { x: R(M.sunrise.x), y: yFor('st', M.sunrise.base), w: 64 },
+    set: { x: R(M.sunset.x), y: yFor('st', M.sunset.base), w: 64 },
     battIcon: [R(M.batteryIcon.x), R(M.batteryIcon.y)],
     batt: { iw: BI[0], ih: BI[1], right: r1(M.batteryGroup.x + M.batteryGroup.w), gap: 5, iconY: R(M.batteryIcon.y), base: r1(M.battery.base) },
   }
@@ -369,9 +371,9 @@ function moonSvg(i, n, size) {
   L.sleep = { cx: tileCx('sleepTile'), base: r1(M.sleep.base) }
   L.weather = {
     iconX: W.iconX, iconY: W.iconY,
-    temp: { x: W.tempX, y: yFor('m22u', M.temp.base), w: 70 },
+    temp: { x: W.tempX, y: yFor('m22u', M.temp.base), w: 72 },
     low: { x: W.lowX, y: yFor('m12g', M.low.base), w: 64 },
-    high: { x: W.highX, y: yFor('m12g', M.high.base), w: 64 },
+    high: { x: W.highX, y: yFor('m12h', M.high.base), w: 64 },
   }
   L.moon = [R(M.moon.x), R(M.moon.y)]
 
@@ -383,8 +385,8 @@ function moonSvg(i, n, size) {
   const grow = (b, l, rr) => ({ x: b.x - l, y: b.y, w: b.w + l + rr, h: b.h })
   L.clicks = [
     // Sunrise / sunset share the sky tile: each takes its half of the tile's height
-    await zone('sunrise', 'SUN_RISE', { x: M.sunGroup.x - 8, y: M.skyTile.y, w: M.sunGroup.w + 16, h: M.skyTile.h / 2 }, 0),
-    await zone('sunset', 'SUN_SET', { x: M.sunGroup.x - 8, y: M.skyTile.y + M.skyTile.h / 2, w: M.sunGroup.w + 16, h: M.skyTile.h / 2 }, 0),
+    await zone('sunrise', 'SUN_RISE', { x: M.sunGroup.x, y: M.skyTile.y, w: M.sunGroup.w, h: M.skyTile.h / 2 }, 0),
+    await zone('sunset', 'SUN_SET', { x: M.sunGroup.x, y: M.skyTile.y + M.skyTile.h / 2, w: M.sunGroup.w, h: M.skyTile.h / 2 }, 0),
     await zone('battery', 'BATTERY', grow(M.batteryGroup, 6, 6), 8, 7),
     await zone('steps', 'STEP', M.stepsTile),
     await zone('heart', 'HEART', M.hrTile),
@@ -392,7 +394,8 @@ function moonSvg(i, n, size) {
     await zone('pai', 'PAI_WEEKLY', M.paiTile),
     await zone('cal', 'CAL', M.calTile),
     await zone('sleep', 'SLEEP', M.sleepTile),
-    await zone('weather', 'WEATHER_CURRENT', M.weatherTile),
+    // weather covers the first two columns (current temp + high/low)
+    await zone('weather', 'WEATHER_CURRENT', { x: M.skyTile.x, y: M.skyTile.y, w: M.sunGroup.x - M.skyTile.x, h: M.skyTile.h }, 0),
     await zone('moon', 'MOON', { x: M.moon.x - 8, y: M.moon.y - 6, w: M.moon.w + 16, h: M.moon.h + 12 }, 0),
   ]
 

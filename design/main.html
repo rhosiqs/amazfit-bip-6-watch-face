@@ -31,22 +31,22 @@ svg{flex-shrink:0}
 </div>
 </div>
 
-<div style="display: flex; align-items: center; justify-content: space-between; height: 54px; box-sizing: border-box; padding: 0 16px; background: #101420; border-radius: 14px; color: #D4D1CB; white-space: nowrap" data-k="skyTile">
-<div style="display: flex; align-items: center; gap: 8px; height: 100%" data-k="weatherTile">
-<svg role="img" aria-label="Partly cloudy" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F4D35E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-k="weatherIcon" data-dyn><path d="M12 2v2"></path><path d="m4.9 4.9 1.4 1.4"></path><path d="M20 12h2"></path><path d="m19.1 4.9-1.4 1.4"></path><path d="M15.9 12.7a4 4 0 0 0-5.9-4.1"></path><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"></path></svg>
-<span style="display: inline-block; min-width: 3ch; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 26px; line-height: 30px" data-k="temp" data-dyn data-text>18°</span>
-<div style="display: flex; flex-direction: column; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 17px; line-height: 21px; color: #A9A6A0">
-<span data-k="high" data-dyn data-text>21°</span>
-<span data-k="low" data-dyn data-text>12°</span>
+<div style="display: grid; grid-template-columns: 1.15fr 0.85fr 1fr; align-items: stretch; height: 60px; box-sizing: border-box; background: #101420; border-radius: 14px; color: #D4D1CB; white-space: nowrap" data-k="skyTile">
+<div style="display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 0" data-k="weatherTile">
+<svg role="img" aria-label="Partly cloudy" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#F4D35E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-k="weatherIcon" data-dyn><path d="M12 2v2"></path><path d="m4.9 4.9 1.4 1.4"></path><path d="M20 12h2"></path><path d="m19.1 4.9-1.4 1.4"></path><path d="M15.9 12.7a4 4 0 0 0-5.9-4.1"></path><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"></path></svg>
+<span style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 28px; line-height: 32px" data-k="temp" data-dyn data-text>18°</span>
 </div>
+<div style="display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 0; border-left: 1px solid #232A3B; flex-direction: column; gap: 2px; align-items: flex-start; padding-left: 14px; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 20px; line-height: 24px">
+<span style="display: flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" fill="#E58A6A"><path d="M5 1 9 8H1Z"></path></svg><span data-k="high" data-dyn data-text>21°</span></span>
+<span style="display: flex; align-items: center; gap: 6px; color: #A9A6A0"><svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" fill="#7FA6E0"><path d="M5 9 1 2h8Z"></path></svg><span data-k="low" data-dyn data-text>12°</span></span>
 </div>
-<div style="display: flex; flex-direction: column; gap: 2px; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 17px; line-height: 21px" data-k="sunGroup">
-<div style="display: flex; align-items: center; gap: 6px; height: 21px" data-k="sunriseGroup">
-<svg role="img" aria-label="Sunrise" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#F2B45A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-k="sunriseIcon"><path d="M12 2v7"></path><path d="m8 5 4-4 4 4"></path><path d="M16 18a4 4 0 0 0-8 0"></path><path d="M2 18h3"></path><path d="M19 18h3"></path><path d="M2 22h20"></path></svg>
+<div style="display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 0; border-left: 1px solid #232A3B; flex-direction: column; gap: 2px; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 20px; line-height: 24px" data-k="sunGroup">
+<div style="display: flex; align-items: center; gap: 6px" data-k="sunriseGroup">
+<svg role="img" aria-label="Sunrise" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2B45A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-k="sunriseIcon"><path d="M12 2v7"></path><path d="m8 5 4-4 4 4"></path><path d="M16 18a4 4 0 0 0-8 0"></path><path d="M2 18h3"></path><path d="M19 18h3"></path><path d="M2 22h20"></path></svg>
 <span data-k="sunrise" data-dyn data-text>06:42</span>
 </div>
-<div style="display: flex; align-items: center; gap: 6px; height: 21px" data-k="sunsetGroup">
-<svg role="img" aria-label="Sunset" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#F08A5D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-k="sunsetIcon"><path d="M12 9V2"></path><path d="m16 5-4 4-4-4"></path><path d="M16 18a4 4 0 0 0-8 0"></path><path d="M2 18h3"></path><path d="M19 18h3"></path><path d="M2 22h20"></path></svg>
+<div style="display: flex; align-items: center; gap: 6px" data-k="sunsetGroup">
+<svg role="img" aria-label="Sunset" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F08A5D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-k="sunsetIcon"><path d="M12 9V2"></path><path d="m16 5-4 4-4-4"></path><path d="M16 18a4 4 0 0 0-8 0"></path><path d="M2 18h3"></path><path d="M19 18h3"></path><path d="M2 22h20"></path></svg>
 <span data-k="sunset" data-dyn data-text>17:21</span>
 </div>
 </div>

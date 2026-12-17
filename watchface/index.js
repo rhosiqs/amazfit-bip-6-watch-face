@@ -203,13 +203,13 @@ WatchFace({
       unit_en: deg22, unit_sc: deg22, unit_tc: deg22, imperial_unit_en: deg22, imperial_unit_sc: deg22, imperial_unit_tc: deg22,
       h_space: 0, align_h: UI.align.LEFT, show_level: NORMAL,
     })
-    const deg12 = glyph('m12g', '°')
-    for (const [k, type, align] of [['low', UI.data_type.WEATHER_LOW, UI.align.LEFT], ['high', UI.data_type.WEATHER_HIGH, UI.align.LEFT]]) {
+    for (const [k, type, f] of [['low', UI.data_type.WEATHER_LOW, 'm12g'], ['high', UI.data_type.WEATHER_HIGH, 'm12h']]) {
+      const deg12 = glyph(f, '°')
       UI.createWidget(UI.widget.TEXT_IMG, {
-        x: w[k].x, y: w[k].y, w: w[k].w, h: FONTS.m12g.h,
-        type, font_array: digits('m12g'), negative_image: glyph('m12g', '-'), invalid_image: glyph('m12g', '--'),
+        x: w[k].x, y: w[k].y, w: w[k].w, h: FONTS[f].h,
+        type, font_array: digits(f), negative_image: glyph(f, '-'), invalid_image: glyph(f, '--'),
         unit_en: deg12, unit_sc: deg12, unit_tc: deg12, imperial_unit_en: deg12, imperial_unit_sc: deg12, imperial_unit_tc: deg12,
-        h_space: 0, align_h: align, show_level: NORMAL,
+        h_space: 0, align_h: UI.align.LEFT, show_level: NORMAL,
       })
     }
     UI.createWidget(UI.widget.IMG_LEVEL, {
