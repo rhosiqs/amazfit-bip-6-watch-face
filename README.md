@@ -1,5 +1,10 @@
 # Night Ledger — Amazfit Bip 6 watch face
 
+<p align="center">
+  <a href="app.json"><img alt="version" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Frhosiqs%2Famazfit-bip-6-watch-face%2Fmain%2Fapp.json&query=%24.app.version.name&label=version&color=007ec6"></a>
+  <a href="LICENSE"><img alt="license" src="https://img.shields.io/badge/license-GPL--3.0-4c1"></a>
+</p>
+
 Custom Zepp OS watch face for the Amazfit Bip 6 (Zepp OS 5, API_LEVEL 4.2, 390×450, corner radius 86).
 The design lives in Claude Design (canvas "Bip 6 watch face", artboards **Main**, **AOD**, **Taps**);
 `design/main.html` and `design/aod.html` are copies of those artboards that the asset generator measures.
