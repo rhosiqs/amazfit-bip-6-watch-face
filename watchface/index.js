@@ -1,5 +1,5 @@
 /*
- * "Composed" watch face for Amazfit Bip 6 (Zepp OS 5, API_LEVEL 4.2, 390x450).
+ * "Night Ledger" watch face for Amazfit Bip 6 (Zepp OS 5, API_LEVEL 4.2, 390x450).
  *
  * Static artwork (tiles, labels, static icons) is one background image rendered from
  * the design. Everything that changes is drawn on top:
