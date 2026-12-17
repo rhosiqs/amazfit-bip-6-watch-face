@@ -26,7 +26,7 @@ const FONT_FACES = ['500 12px "IBM Plex Mono"', '400 12px "IBM Plex Mono"', '500
 
 // Colors from the design (composed design system + Terry's per-icon colors)
 const C = {
-  ink: '#080808', statusDim: '#55534F', text: '#EDEBE7', dim: '#D4D1CB', mute: '#8A8781', mute2: '#A9A6A0', off: '#6E6B66',
+  ink: '#080808', statusDim: '#55534F', battG: '#8BD36A', battO: '#F5A524', battR: '#E5484D', text: '#EDEBE7', dim: '#D4D1CB', mute: '#8A8781', mute2: '#A9A6A0', off: '#6E6B66',
   amber: '#D6A64A', aod: '#A9A6A0', aodDate: '#8A8781',
 }
 
@@ -60,6 +60,11 @@ async function measure(page, file) {
         e.appendChild(i)
         m.base = i.getBoundingClientRect().top
         i.remove()
+      }
+      if (e.tagName.toLowerCase() === 'svg' && e.ownerSVGElement) {
+        // nested <svg>: its box is its viewport, not the drawn shapes
+        const s = e.ownerSVGElement.getBoundingClientRect()
+        Object.assign(m, { x: s.left + parseFloat(e.getAttribute('x')), y: s.top + parseFloat(e.getAttribute('y')), w: parseFloat(e.getAttribute('width')), h: parseFloat(e.getAttribute('height')) })
       }
       if (e.tagName.toLowerCase() === 'text') {
         const s = e.ownerSVGElement.getBoundingClientRect()
@@ -202,24 +207,13 @@ function moonSvg(i, n, size) {
   await loadFonts(page)
 
   // glyph advance of IBM Plex Mono 500 12px is 0.6em = 7.2px
-  // glyph advance of IBM Plex Mono 500 is 0.6em; the low/high text is 15px
-  const mono12 = 0.6 * 15
-  const wt = M.weatherTile
   // Weather uses system-bound TEXT_IMG widgets, so positions are fixed and can't follow the
-  // value. They are placed so the widest values ("-12°" and "-15° / -3°") still fit inside
-  // the tile without touching: high ends at the tile's inner edge, low is right-aligned
-  // before " / ", and icon + temperature move left from the design spot only as far as needed.
-  const big = 0.6 * 28 // temperature glyph advance (Plex Mono 28px)
-  const W = {} // weather layout (data-bound widgets, fixed positions)
-  const inner = wt.x + wt.w - 14
-  W.highX = r1(inner - 4 * mono12)
-  W.slashX = r1(W.highX - 3 * mono12)
-  W.lowRight = W.slashX
-  const tempX = Math.min(Math.round(M.temp.x), Math.floor(W.lowRight - 4 * mono12 - 6 - 4 * big))
-  const shift = M.temp.x - tempX
-  W.tempX = tempX
-  W.iconX = Math.round(M.weatherIcon.x - shift)
-  W.iconY = Math.round(M.weatherIcon.y)
+  // value. The design reserves 4 glyphs for the temperature ("-12°"), so high/low (stacked,
+  // left-aligned) never collide with it.
+  const W = {
+    iconX: Math.round(M.weatherIcon.x), iconY: Math.round(M.weatherIcon.y), tempX: Math.round(M.temp.x),
+    lowX: Math.round(M.low.x), highX: Math.round(M.high.x),
+  }
   await page.evaluate(({ W, base, dim }) => {
     // Lock and DND stay on the face as dimmed icons; IMG_STATUS lays the lit icon on top when active.
     for (const k of ['lock', 'dnd']) {
@@ -229,15 +223,7 @@ function moonSvg(i, n, size) {
       e.removeAttribute('data-dyn')
     }
     document.querySelectorAll('[data-dyn]').forEach((e) => { e.style.visibility = 'hidden' })
-    const s = document.createElement('span')
-    s.textContent = ' / '
-    s.style.cssText = `position:absolute;left:${W.slashX}px;top:0;white-space:pre;font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:500;line-height:19px;color:#8A8781`
-    document.body.appendChild(s)
-    const i = document.createElement('i')
-    i.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'
-    s.appendChild(i)
-    s.style.top = (base - i.getBoundingClientRect().top) + 'px'
-  }, { W, base: M.lohi.base, dim: C.statusDim })
+  }, { W, dim: C.statusDim })
   await page.screenshot({ path: path.join(IMG, 'bg.png'), clip: { x: 0, y: 0, width: 390, height: 450 } })
 
   // Design icons that move with their numbers (steps, heart rate) or toggle (lock, DND)
@@ -262,10 +248,10 @@ function moonSvg(i, n, size) {
   await svgShot(page, path.join(IMG, 'status/bt_off.png'),
     `<svg width="${BB}" height="${BB}" viewBox="0 0 ${BB} ${BB}"><rect width="${BB}" height="${BB}" rx="6" fill="#D23F3A"></rect><g transform="translate(3 3)">${lucide('bluetooth', '#FFFFFF', BB - 6, 2.3)}</g></svg>`, BB, BB)
 
-  // Battery icon, 21 fill levels (0, 5, ... 100 %); red at 10 % and below
+  // Battery icon, 21 fill levels (index = floor(percent / 5)): red below 10 %, orange below 25 %
   const BI = [Math.round(M.batteryIcon.w), Math.round(M.batteryIcon.h)]
   for (let lv = 0; lv <= 20; lv++) {
-    const col = lv <= 2 ? '#F0605A' : '#8BD36A'
+    const col = lv <= 1 ? C.battR : lv <= 4 ? C.battO : C.battG
     const fw = r1((16 * lv) / 20)
     const fill = fw > 0 ? `<rect x="3.5" y="4.5" width="${fw}" height="7" rx="1.2" fill="${col}" stroke="none"></rect>` : ''
     await svgShot(page, path.join(IMG, `battery/${lv}.png`),
@@ -321,25 +307,38 @@ function moonSvg(i, n, size) {
 
   const timeSx = 256 / (await widthOf(nunito(112, 600), '10:08'))
   const secSx = 52 / (await widthOf(nunito(40, 600), '42'))
-  const aodSx = 250 / (await widthOf(nunito(88, 500), '10:08'))
+  const aodSx = 296 / (await widthOf(nunito(108, 500), '10:08'))
   const dateSx = 186 / (await widthOf(inter(30, 600), 'Dec 16, 2026'))
 
   const F = {}
   F.time = await renderFont(page, 'time', { ...nunito(112, 600), color: C.text, lh: 146, sx: timeSx, uniform: true, pad: 0, tokens: [...D, ':'] })
   F.sec = await renderFont(page, 'sec', { ...nunito(40, 600), color: C.amber, lh: 54, sx: secSx, uniform: true, pad: 0, tokens: D })
-  F.aod = await renderFont(page, 'aod', { ...nunito(88, 500), color: C.aod, lh: 116, sx: aodSx, uniform: true, pad: 0, tokens: [...D, ':'] })
+  F.aod = await renderFont(page, 'aod', { ...nunito(108, 500), color: C.aod, lh: 142, sx: aodSx, uniform: true, pad: 0, tokens: [...D, ':'] })
   F.date = await renderFont(page, 'date', { ...inter(30, 600), color: C.text, lh: 40, sx: dateSx, tokens: [...D, ...MONTHS, ' '] })
   F.dateG = await renderFont(page, 'dateG', { ...inter(30, 600), color: C.mute2, lh: 40, sx: dateSx, tokens: [...D, ',', ' '] })
-  F.aodDate = await renderFont(page, 'aodDate', { ...inter(22, 600), color: C.aodDate, lh: 28, ls: '0.02em', tokens: [...D, ...MONTHS, ...DAYS, ',', ' '] })
-  F.st = await renderFont(page, 'st', { ...plex(15), color: C.dim, lh: 20, uniform: true, pad: 0, tokens: [...D, ':', '--:--'] })
-  F.batt = await renderFont(page, 'batt', { ...inter(18, 400), color: C.text, lh: 24, tokens: [...D, '%', '-'] })
+  F.aodDate = await renderFont(page, 'aodDate', { ...inter(36, 600), color: C.aodDate, lh: 46, ls: '0.02em', tokens: [...D, ...MONTHS, ...DAYS, ',', ' '] })
+  F.st = await renderFont(page, 'st', { ...plex(20), color: C.dim, lh: 24, uniform: true, pad: 0, tokens: [...D, ':', '--:--'] })
+  // Battery % shares the icon's color: green >= 25 %, orange 10-24 %, red < 10 %
+  F.batt = await renderFont(page, 'batt', { ...inter(18, 400), color: C.battG, lh: 24, tokens: [...D, '%', '-'] })
+  F.battO = await renderFont(page, 'battO', { ...inter(18, 400), color: C.battO, lh: 24, tokens: [...D, '%', '-'] })
+  F.battR = await renderFont(page, 'battR', { ...inter(18, 400), color: C.battR, lh: 24, tokens: [...D, '%', '-'] })
   F.m22 = await renderFont(page, 'm22', { ...plex(26), color: C.dim, lh: 30, tokens: [...D, ',', '°', '-', ' '] })
   F.m22u = await renderFont(page, 'm22u', { ...plex(28), color: C.dim, lh: 32, uniform: true, pad: 0, tokens: [...D, '°', '-', '--'] })
   F.m32 = await renderFont(page, 'm32', { ...plex(40), color: C.dim, lh: 44, tokens: [...D, '-'] })
-  F.bpm = await renderFont(page, 'bpm', { ...inter(12, 600), color: C.mute, lh: 14, ls: '0.08em', tokens: ['BPM'] })
+  F.bpm = await renderFont(page, 'bpm', { ...inter(14, 600), color: C.mute2, lh: 16, ls: '0.08em', tokens: ['BPM'] })
   F.m17 = await renderFont(page, 'm17', { ...plex(21), color: C.dim, lh: 25, tokens: [...D, '-'] })
-  F.m11 = await renderFont(page, 'm11', { ...plex(13), color: C.mute, lh: 16, tokens: [...D, '/', 'h', 'm', ' '] })
-  F.m12g = await renderFont(page, 'm12g', { ...plex(15), color: C.mute, lh: 19, uniform: true, pad: 0, tokens: [...D, '°', '-', '--'] })
+  F.m11 = await renderFont(page, 'm11', { ...plex(15), color: C.mute2, lh: 18, tokens: [...D, '/', 'h', 'm', ' '] })
+  // weather low (grey) and high (light)
+  F.m12g = await renderFont(page, 'm12g', { ...plex(20), color: C.mute2, lh: 24, uniform: true, pad: 0, tokens: [...D, '°', '-', '--'] })
+  F.m12h = await renderFont(page, 'm12h', { ...plex(20), color: C.dim, lh: 24, uniform: true, pad: 0, tokens: [...D, '°', '-', '--'] })
+
+  // Narrow minus for the temperature: the design reserves 3 glyphs ("18°"), so a full-width
+  // Plex minus would push "-5°" into high/low. An 8px bar keeps -1..-9 inside the reserve.
+  {
+    const f = F.m22u, y = r1(f.b - 0.30 * 28)
+    await svgShot(page, path.join(IMG, 'f/m22u/minus.png'), `<svg width="11" height="${f.h}"><rect x="1.5" y="${y - 1.2}" width="9" height="2.6" rx="0.8" fill="${C.dim}"></rect></svg>`, 11, f.h)
+    f.minus = 'images/f/m22u/minus.png'
+  }
 
   // 4. Layout numbers (screen px; device design width is 390 so px() is 1:1)
   const R = Math.round
@@ -358,8 +357,8 @@ function moonSvg(i, n, size) {
   L.week = { x: R(M.dateSvg.x + WEEK_CLIP.x), y: R(M.dateSvg.y + WEEK_CLIP.y) }
   L.status = {
     bt: [R(M.bt.x), R(M.bt.y)], lock: [R(M.lock.x), R(M.lock.y)], dnd: [R(M.dnd.x), R(M.dnd.y)],
-    rise: { x: R(M.sunrise.x), y: yFor('st', M.sunrise.base), w: 46 },
-    set: { x: R(M.sunset.x), y: yFor('st', M.sunset.base), w: 46 },
+    rise: { x: R(M.sunrise.x), y: yFor('st', M.sunrise.base), w: 64 },
+    set: { x: R(M.sunset.x), y: yFor('st', M.sunset.base), w: 64 },
     battIcon: [R(M.batteryIcon.x), R(M.batteryIcon.y)],
     batt: { iw: BI[0], ih: BI[1], right: r1(M.batteryGroup.x + M.batteryGroup.w), gap: 5, iconY: R(M.batteryIcon.y), base: r1(M.battery.base) },
   }
@@ -372,9 +371,9 @@ function moonSvg(i, n, size) {
   L.sleep = { cx: tileCx('sleepTile'), base: r1(M.sleep.base) }
   L.weather = {
     iconX: W.iconX, iconY: W.iconY,
-    temp: { x: W.tempX, y: yFor('m22u', M.temp.base), w: 76 },
-    low: { x: Math.round(W.lowRight) - 50, y: yFor('m12g', M.lohi.base), w: 50 },
-    high: { x: R(W.highX), y: yFor('m12g', M.lohi.base), w: 50 },
+    temp: { x: W.tempX, y: yFor('m22u', M.temp.base), w: 72 },
+    low: { x: W.lowX, y: yFor('m12g', M.low.base), w: 64 },
+    high: { x: W.highX, y: yFor('m12h', M.high.base), w: 64 },
   }
   L.moon = [R(M.moon.x), R(M.moon.y)]
 
@@ -385,8 +384,9 @@ function moonSvg(i, n, size) {
   })
   const grow = (b, l, rr) => ({ x: b.x - l, y: b.y, w: b.w + l + rr, h: b.h })
   L.clicks = [
-    await zone('sunrise', 'SUN_RISE', grow(M.sunriseGroup, 6, 6), 8, 8),
-    await zone('sunset', 'SUN_SET', grow(M.sunsetGroup, 6, 6), 8, 8),
+    // Sunrise / sunset share the sky tile: each takes its half of the tile's height
+    // Sunrise + sunset column: one zone (the design's tap map), opens the sunrise/sunset page
+    await zone('sun', 'SUN_RISE', { x: M.sunGroup.x, y: M.skyTile.y, w: M.sunGroup.w, h: M.skyTile.h }, 0),
     await zone('battery', 'BATTERY', grow(M.batteryGroup, 6, 6), 8, 7),
     await zone('steps', 'STEP', M.stepsTile),
     await zone('heart', 'HEART', M.hrTile),
@@ -394,8 +394,9 @@ function moonSvg(i, n, size) {
     await zone('pai', 'PAI_WEEKLY', M.paiTile),
     await zone('cal', 'CAL', M.calTile),
     await zone('sleep', 'SLEEP', M.sleepTile),
-    await zone('weather', 'WEATHER_CURRENT', M.weatherTile),
-    await zone('moon', 'MOON', M.moonTile),
+    // weather covers the first two columns (current temp + high/low)
+    await zone('weather', 'WEATHER_CURRENT', { x: M.skyTile.x, y: M.skyTile.y, w: M.sunGroup.x - M.skyTile.x, h: M.skyTile.h }, 0),
+    await zone('moon', 'MOON', { x: M.moon.x + M.moon.w / 2 - 22, y: M.moon.y + M.moon.h / 2 - 22, w: 44, h: 44 }, 0),
   ]
 
   // 5. Store icon / preview (Bip 6 preview size 266x307)
@@ -405,7 +406,7 @@ function moonSvg(i, n, size) {
 
   // 6. Write generated.js
   const fontsOut = {}
-  for (const [k, f] of Object.entries(FONTS)) fontsOut[k] = { dir: f.dir, h: f.h, b: r1(f.b), g: f.g }
+  for (const [k, f] of Object.entries(FONTS)) fontsOut[k] = { dir: f.dir, h: f.h, b: r1(f.b), g: f.g, ...(f.minus ? { minus: f.minus } : {}) }
   const js = `// Generated by tools/render-assets.cjs from design/*.html. Do not edit by hand.\n` +
     `export const FONTS = ${JSON.stringify(fontsOut)}\n` +
     `export const L = ${JSON.stringify(L, null, 1)}\n`
