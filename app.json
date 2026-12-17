@@ -4,7 +4,7 @@
     "appId": 1098801,
     "appName": "Composed",
     "appType": "watchface",
-    "version": { "code": 4, "name": "1.0.3" },
+    "version": { "code": 5, "name": "1.0.4" },
     "icon": "icon.png",
     "vender": "rhosiqs",
     "description": "Composed: dark data watch face for Amazfit Bip 6"

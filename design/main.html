@@ -40,6 +40,17 @@ svg{flex-shrink:0}
 </div>
 </div>
 
+<div style="display: flex; gap: 8px; height: 48px; color: #D4D1CB" data-k="skyRow">
+<div style="min-width: 0; box-sizing: border-box; background: #182030; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex: 1 1 0; padding: 0 14px; gap: 10px" data-k="weatherTile">
+<svg role="img" aria-label="Partly cloudy" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F4D35E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-k="weatherIcon" data-dyn><path d="M12 2v2"></path><path d="m4.9 4.9 1.4 1.4"></path><path d="M20 12h2"></path><path d="m19.1 4.9-1.4 1.4"></path><path d="M15.9 12.7a4 4 0 0 0-5.9-4.1"></path><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"></path></svg>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 28px; line-height: 32px; font-weight: 500" data-k="temp" data-dyn data-text>18°</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 15px; line-height: 19px; font-weight: 500; color: #8A8781" data-k="lohi" data-dyn data-text>12° / 21°</span>
+</div>
+<div style="min-width: 0; box-sizing: border-box; background: #182030; border-radius: 14px; width: 72px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center" data-k="moonTile">
+<svg role="img" aria-label="Moon phase, waxing gibbous" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#D7D3F5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-k="moon" data-dyn><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 1 0 18a4.5 9 0 0 1 0-18Z" fill="#D7D3F5" stroke="none"></path></svg>
+</div>
+</div>
+
 <svg role="img" aria-label="Wednesday, Dec 16, 2026" width="358" height="40" viewBox="0 0 358 40" style="display: block; overflow: visible" data-k="dateSvg">
 <text x="4" y="31" textLength="186" lengthAdjust="spacingAndGlyphs" fill="#EDEBE7" style="font-family: Inter, system-ui, sans-serif; font-size: 30px; font-weight: 600" data-k="date" data-dyn>Dec 16<tspan fill="#A9A6A0">, 2026</tspan></text>
 <g data-k="weekRow" data-dyn>
@@ -67,7 +78,7 @@ svg{flex-shrink:0}
 </div>
 </div>
 
-<div style="display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.05fr) minmax(0, 0.8fr) minmax(0, 1.05fr); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 8px; height: 132px; white-space: nowrap; color: #D4D1CB" data-k="grid">
+<div style="display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.05fr) minmax(0, 0.8fr) minmax(0, 1.05fr); grid-template-rows: minmax(0, 1fr); gap: 8px; height: 62px; white-space: nowrap; color: #D4D1CB" data-k="grid">
 <div style="min-width: 0; box-sizing: border-box; background: #181818; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px; padding: 6px" data-k="stressTile">
 <svg role="img" aria-label="Stress" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E879B8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 19a10 10 0 1 1 17.4 0"></path><path d="m12 14 4-4"></path></svg>
 <span style="font-family: 'IBM Plex Mono', monospace; font-size: 21px; line-height: 25px; font-weight: 500" data-k="stress" data-dyn data-text>28</span>
@@ -86,14 +97,6 @@ svg{flex-shrink:0}
 <div style="min-width: 0; box-sizing: border-box; background: #181818; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px; padding: 6px" data-k="sleepTile">
 <svg role="img" aria-label="Sleep" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7C8CF8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"></path><path d="M2 8h18a2 2 0 0 1 2 2v10"></path><path d="M2 17h20"></path><path d="M6 8v9"></path></svg>
 <span style="font-family: 'IBM Plex Mono', monospace; font-size: 21px; line-height: 25px; font-weight: 500" data-k="sleep" data-dyn data-text>7<span style="font-size: 13px; color: #8A8781">h </span>32<span style="font-size: 13px; color: #8A8781">m</span></span>
-</div>
-<div style="min-width: 0; box-sizing: border-box; background: #181818; border-radius: 14px; display: flex; align-items: center; justify-content: center; grid-column: span 3; padding: 0 14px; gap: 10px" data-k="weatherTile">
-<svg role="img" aria-label="Partly cloudy" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F4D35E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-k="weatherIcon" data-dyn><path d="M12 2v2"></path><path d="m4.9 4.9 1.4 1.4"></path><path d="M20 12h2"></path><path d="m19.1 4.9-1.4 1.4"></path><path d="M15.9 12.7a4 4 0 0 0-5.9-4.1"></path><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"></path></svg>
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 28px; line-height: 32px; font-weight: 500" data-k="temp" data-dyn data-text>18°</span>
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 15px; line-height: 19px; font-weight: 500; color: #8A8781" data-k="lohi" data-dyn data-text>12° / 21°</span>
-</div>
-<div style="min-width: 0; box-sizing: border-box; background: #181818; border-radius: 14px; display: flex; align-items: center; justify-content: center" data-k="moonTile">
-<svg role="img" aria-label="Moon phase, waxing gibbous" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#D7D3F5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-k="moon" data-dyn><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 1 0 18a4.5 9 0 0 1 0-18Z" fill="#D7D3F5" stroke="none"></path></svg>
 </div>
 </div>
 </div>

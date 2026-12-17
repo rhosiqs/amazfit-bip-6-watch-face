@@ -330,7 +330,7 @@ function moonSvg(i, n, size) {
   F.aod = await renderFont(page, 'aod', { ...nunito(88, 500), color: C.aod, lh: 116, sx: aodSx, uniform: true, pad: 0, tokens: [...D, ':'] })
   F.date = await renderFont(page, 'date', { ...inter(30, 600), color: C.text, lh: 40, sx: dateSx, tokens: [...D, ...MONTHS, ' '] })
   F.dateG = await renderFont(page, 'dateG', { ...inter(30, 600), color: C.mute2, lh: 40, sx: dateSx, tokens: [...D, ',', ' '] })
-  F.aodDate = await renderFont(page, 'aodDate', { ...inter(22, 600), color: C.aodDate, lh: 28, ls: '0.02em', tokens: [...D, ...MONTHS, ...DAYS, ',', ' '] })
+  F.aodDate = await renderFont(page, 'aodDate', { ...inter(44, 600), color: C.aodDate, lh: 56, ls: '0.02em', tokens: [...D, ...MONTHS, ...DAYS, ',', ' '] })
   F.st = await renderFont(page, 'st', { ...plex(15), color: C.dim, lh: 20, uniform: true, pad: 0, tokens: [...D, ':', '--:--'] })
   F.batt = await renderFont(page, 'batt', { ...inter(18, 400), color: C.text, lh: 24, tokens: [...D, '%', '-'] })
   F.m22 = await renderFont(page, 'm22', { ...plex(26), color: C.dim, lh: 30, tokens: [...D, ',', '°', '-', ' '] })
