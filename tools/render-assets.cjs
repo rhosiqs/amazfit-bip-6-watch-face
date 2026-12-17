@@ -317,7 +317,7 @@ function moonSvg(i, n, size) {
   F.date = await renderFont(page, 'date', { ...inter(30, 600), color: C.text, lh: 40, sx: dateSx, tokens: [...D, ...MONTHS, ' '] })
   F.dateG = await renderFont(page, 'dateG', { ...inter(30, 600), color: C.mute2, lh: 40, sx: dateSx, tokens: [...D, ',', ' '] })
   F.aodDate = await renderFont(page, 'aodDate', { ...inter(44, 600), color: C.aodDate, lh: 56, ls: '0.02em', tokens: [...D, ...MONTHS, ...DAYS, ',', ' '] })
-  F.st = await renderFont(page, 'st', { ...plex(16), color: C.dim, lh: 20, uniform: true, pad: 0, tokens: [...D, ':', '--:--'] })
+  F.st = await renderFont(page, 'st', { ...plex(20), color: C.dim, lh: 24, uniform: true, pad: 0, tokens: [...D, ':', '--:--'] })
   F.batt = await renderFont(page, 'batt', { ...inter(18, 400), color: C.text, lh: 24, tokens: [...D, '%', '-'] })
   F.m22 = await renderFont(page, 'm22', { ...plex(26), color: C.dim, lh: 30, tokens: [...D, ',', '°', '-', ' '] })
   F.m22u = await renderFont(page, 'm22u', { ...plex(32), color: C.dim, lh: 36, uniform: true, pad: 0, tokens: [...D, '°', '-', '--'] })
@@ -325,7 +325,7 @@ function moonSvg(i, n, size) {
   F.bpm = await renderFont(page, 'bpm', { ...inter(12, 600), color: C.mute, lh: 14, ls: '0.08em', tokens: ['BPM'] })
   F.m17 = await renderFont(page, 'm17', { ...plex(21), color: C.dim, lh: 25, tokens: [...D, '-'] })
   F.m11 = await renderFont(page, 'm11', { ...plex(13), color: C.mute, lh: 16, tokens: [...D, '/', 'h', 'm', ' '] })
-  F.m12g = await renderFont(page, 'm12g', { ...plex(16), color: C.mute, lh: 20, uniform: true, pad: 0, tokens: [...D, '°', '-', '--'] })
+  F.m12g = await renderFont(page, 'm12g', { ...plex(20), color: C.mute2, lh: 24, uniform: true, pad: 0, tokens: [...D, '°', '-', '--'] })
 
   // 4. Layout numbers (screen px; device design width is 390 so px() is 1:1)
   const R = Math.round
@@ -344,8 +344,8 @@ function moonSvg(i, n, size) {
   L.week = { x: R(M.dateSvg.x + WEEK_CLIP.x), y: R(M.dateSvg.y + WEEK_CLIP.y) }
   L.status = {
     bt: [R(M.bt.x), R(M.bt.y)], lock: [R(M.lock.x), R(M.lock.y)], dnd: [R(M.dnd.x), R(M.dnd.y)],
-    rise: { x: R(M.sunrise.x), y: yFor('st', M.sunrise.base), w: 50 },
-    set: { x: R(M.sunset.x), y: yFor('st', M.sunset.base), w: 50 },
+    rise: { x: R(M.sunrise.x), y: yFor('st', M.sunrise.base), w: 62 },
+    set: { x: R(M.sunset.x), y: yFor('st', M.sunset.base), w: 62 },
     battIcon: [R(M.batteryIcon.x), R(M.batteryIcon.y)],
     batt: { iw: BI[0], ih: BI[1], right: r1(M.batteryGroup.x + M.batteryGroup.w), gap: 5, iconY: R(M.batteryIcon.y), base: r1(M.battery.base) },
   }
@@ -359,8 +359,8 @@ function moonSvg(i, n, size) {
   L.weather = {
     iconX: W.iconX, iconY: W.iconY,
     temp: { x: W.tempX, y: yFor('m22u', M.temp.base), w: 86 },
-    low: { x: W.lowX, y: yFor('m12g', M.low.base), w: 50 },
-    high: { x: W.highX, y: yFor('m12g', M.high.base), w: 50 },
+    low: { x: W.lowX, y: yFor('m12g', M.low.base), w: 60 },
+    high: { x: W.highX, y: yFor('m12g', M.high.base), w: 60 },
   }
   L.moon = [R(M.moon.x), R(M.moon.y)]
 
