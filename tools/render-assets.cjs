@@ -202,24 +202,13 @@ function moonSvg(i, n, size) {
   await loadFonts(page)
 
   // glyph advance of IBM Plex Mono 500 12px is 0.6em = 7.2px
-  // glyph advance of IBM Plex Mono 500 is 0.6em; the low/high text is 15px
-  const mono12 = 0.6 * 15
-  const wt = M.weatherTile
   // Weather uses system-bound TEXT_IMG widgets, so positions are fixed and can't follow the
-  // value. They are placed so the widest values ("-12°" and "-15° / -3°") still fit inside
-  // the tile without touching: high ends at the tile's inner edge, low is right-aligned
-  // before " / ", and icon + temperature move left from the design spot only as far as needed.
-  const big = 0.6 * 28 // temperature glyph advance (Plex Mono 28px)
-  const W = {} // weather layout (data-bound widgets, fixed positions)
-  const inner = wt.x + wt.w - 14
-  W.highX = r1(inner - 4 * mono12)
-  W.slashX = r1(W.highX - 3 * mono12)
-  W.lowRight = W.slashX
-  const tempX = Math.min(Math.round(M.temp.x), Math.floor(W.lowRight - 4 * mono12 - 6 - 4 * big))
-  const shift = M.temp.x - tempX
-  W.tempX = tempX
-  W.iconX = Math.round(M.weatherIcon.x - shift)
-  W.iconY = Math.round(M.weatherIcon.y)
+  // value. The design reserves 4 glyphs for the temperature ("-12°"), so high/low (stacked,
+  // left-aligned) never collide with it.
+  const W = {
+    iconX: Math.round(M.weatherIcon.x), iconY: Math.round(M.weatherIcon.y), tempX: Math.round(M.temp.x),
+    lowX: Math.round(M.low.x), highX: Math.round(M.high.x),
+  }
   await page.evaluate(({ W, base, dim }) => {
     // Lock and DND stay on the face as dimmed icons; IMG_STATUS lays the lit icon on top when active.
     for (const k of ['lock', 'dnd']) {
@@ -229,15 +218,7 @@ function moonSvg(i, n, size) {
       e.removeAttribute('data-dyn')
     }
     document.querySelectorAll('[data-dyn]').forEach((e) => { e.style.visibility = 'hidden' })
-    const s = document.createElement('span')
-    s.textContent = ' / '
-    s.style.cssText = `position:absolute;left:${W.slashX}px;top:0;white-space:pre;font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:500;line-height:19px;color:#8A8781`
-    document.body.appendChild(s)
-    const i = document.createElement('i')
-    i.style.cssText = 'display:inline-block;width:0;height:0;vertical-align:baseline'
-    s.appendChild(i)
-    s.style.top = (base - i.getBoundingClientRect().top) + 'px'
-  }, { W, base: M.lohi.base, dim: C.statusDim })
+  }, { W, dim: C.statusDim })
   await page.screenshot({ path: path.join(IMG, 'bg.png'), clip: { x: 0, y: 0, width: 390, height: 450 } })
 
   // Design icons that move with their numbers (steps, heart rate) or toggle (lock, DND)
@@ -373,8 +354,8 @@ function moonSvg(i, n, size) {
   L.weather = {
     iconX: W.iconX, iconY: W.iconY,
     temp: { x: W.tempX, y: yFor('m22u', M.temp.base), w: 76 },
-    low: { x: Math.round(W.lowRight) - 50, y: yFor('m12g', M.lohi.base), w: 50 },
-    high: { x: R(W.highX), y: yFor('m12g', M.lohi.base), w: 50 },
+    low: { x: W.lowX, y: yFor('m12g', M.low.base), w: 50 },
+    high: { x: W.highX, y: yFor('m12g', M.high.base), w: 50 },
   }
   L.moon = [R(M.moon.x), R(M.moon.y)]
 
@@ -385,8 +366,9 @@ function moonSvg(i, n, size) {
   })
   const grow = (b, l, rr) => ({ x: b.x - l, y: b.y, w: b.w + l + rr, h: b.h })
   L.clicks = [
-    await zone('sunrise', 'SUN_RISE', grow(M.sunriseGroup, 6, 6), 8, 8),
-    await zone('sunset', 'SUN_SET', grow(M.sunsetGroup, 6, 6), 8, 8),
+    // Sunrise / sunset share the sky tile: each takes its half of the tile's height
+    await zone('sunrise', 'SUN_RISE', { x: M.sunGroup.x - 8, y: M.skyTile.y, w: M.sunGroup.w + 16, h: M.skyTile.h / 2 }, 0),
+    await zone('sunset', 'SUN_SET', { x: M.sunGroup.x - 8, y: M.skyTile.y + M.skyTile.h / 2, w: M.sunGroup.w + 16, h: M.skyTile.h / 2 }, 0),
     await zone('battery', 'BATTERY', grow(M.batteryGroup, 6, 6), 8, 7),
     await zone('steps', 'STEP', M.stepsTile),
     await zone('heart', 'HEART', M.hrTile),

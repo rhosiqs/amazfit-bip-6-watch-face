@@ -204,7 +204,7 @@ WatchFace({
       h_space: 0, align_h: UI.align.LEFT, show_level: NORMAL,
     })
     const deg12 = glyph('m12g', '°')
-    for (const [k, type, align] of [['low', UI.data_type.WEATHER_LOW, UI.align.RIGHT], ['high', UI.data_type.WEATHER_HIGH, UI.align.LEFT]]) {
+    for (const [k, type, align] of [['low', UI.data_type.WEATHER_LOW, UI.align.LEFT], ['high', UI.data_type.WEATHER_HIGH, UI.align.LEFT]]) {
       UI.createWidget(UI.widget.TEXT_IMG, {
         x: w[k].x, y: w[k].y, w: w[k].w, h: FONTS.m12g.h,
         type, font_array: digits('m12g'), negative_image: glyph('m12g', '-'), invalid_image: glyph('m12g', '--'),
