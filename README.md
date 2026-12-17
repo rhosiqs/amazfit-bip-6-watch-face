@@ -68,3 +68,8 @@ Known limits:
 
 - Weather numbers are system widgets at fixed positions matching the design; a current temperature of −10 °C or colder next to a two-digit low would crowd the "/ low" text.
 - Building in an offline sandbox needs a device cache at `~/.zepp/.zeus_devices`; normal machines download it automatically.
+
+## License
+
+Copyright (C) 2026 rhosiqs. Licensed under the GNU General Public License v3.0 (`GPL-3.0-only`), see [LICENSE](LICENSE).
+Icons (Lucide, ISC/MIT) and fonts used to render the glyph images (OFL 1.1) keep their own licenses, see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

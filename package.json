@@ -12,5 +12,6 @@
     "@zeppos/device-types": "^4.0.0",
     "@zeppos/zeus-cli": "^1.10.3",
     "lucide-static": "^1.93.0"
-  }
+  },
+  "license": "GPL-3.0-only"
 }
