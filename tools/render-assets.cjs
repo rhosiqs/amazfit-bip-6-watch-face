@@ -307,13 +307,13 @@ function moonSvg(i, n, size) {
 
   const timeSx = 256 / (await widthOf(nunito(112, 600), '10:08'))
   const secSx = 52 / (await widthOf(nunito(40, 600), '42'))
-  const aodSx = 250 / (await widthOf(nunito(88, 500), '10:08'))
+  const aodSx = 296 / (await widthOf(nunito(108, 500), '10:08'))
   const dateSx = 186 / (await widthOf(inter(30, 600), 'Dec 16, 2026'))
 
   const F = {}
   F.time = await renderFont(page, 'time', { ...nunito(112, 600), color: C.text, lh: 146, sx: timeSx, uniform: true, pad: 0, tokens: [...D, ':'] })
   F.sec = await renderFont(page, 'sec', { ...nunito(40, 600), color: C.amber, lh: 54, sx: secSx, uniform: true, pad: 0, tokens: D })
-  F.aod = await renderFont(page, 'aod', { ...nunito(88, 500), color: C.aod, lh: 116, sx: aodSx, uniform: true, pad: 0, tokens: [...D, ':'] })
+  F.aod = await renderFont(page, 'aod', { ...nunito(108, 500), color: C.aod, lh: 142, sx: aodSx, uniform: true, pad: 0, tokens: [...D, ':'] })
   F.date = await renderFont(page, 'date', { ...inter(30, 600), color: C.text, lh: 40, sx: dateSx, tokens: [...D, ...MONTHS, ' '] })
   F.dateG = await renderFont(page, 'dateG', { ...inter(30, 600), color: C.mute2, lh: 40, sx: dateSx, tokens: [...D, ',', ' '] })
   F.aodDate = await renderFont(page, 'aodDate', { ...inter(36, 600), color: C.aodDate, lh: 46, ls: '0.02em', tokens: [...D, ...MONTHS, ...DAYS, ',', ' '] })
