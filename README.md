@@ -1,4 +1,4 @@
-# Composed — Amazfit Bip 6 watch face
+# Night Ledger — Amazfit Bip 6 watch face
 
 Custom Zepp OS watch face for the Amazfit Bip 6 (Zepp OS 5, API_LEVEL 4.2, 390×450, corner radius 86).
 The design lives in Claude Design (canvas "Bip 6 watch face", artboards **Main**, **AOD**, **Taps**);

@@ -1,5 +1,5 @@
 {
-  "name": "bip6-composed-watchface",
+  "name": "bip6-night-ledger-watchface",
   "version": "1.0.0",
   "private": true,
   "description": "Custom Zepp OS watch face for Amazfit Bip 6 (Zepp OS 5, API_LEVEL 4.2)",
