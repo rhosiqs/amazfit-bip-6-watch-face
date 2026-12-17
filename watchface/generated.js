@@ -116,22 +116,13 @@ export const L = {
  ],
  "clicks": [
   {
-   "name": "sunrise",
+   "name": "sun",
    "type": "SUN_RISE",
    "x": 255,
    "y": 54,
    "w": 119,
-   "h": 30,
-   "src": "images/click/sunrise.png"
-  },
-  {
-   "name": "sunset",
-   "type": "SUN_SET",
-   "x": 255,
-   "y": 84,
-   "w": 119,
-   "h": 30,
-   "src": "images/click/sunset.png"
+   "h": 60,
+   "src": "images/click/sun.png"
   },
   {
    "name": "battery",
@@ -209,9 +200,9 @@ export const L = {
    "name": "moon",
    "type": "MOON",
    "x": 324,
-   "y": 178,
+   "y": 176,
    "w": 44,
-   "h": 40,
+   "h": 44,
    "src": "images/click/moon.png"
   }
  ]

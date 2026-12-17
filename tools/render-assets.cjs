@@ -385,8 +385,8 @@ function moonSvg(i, n, size) {
   const grow = (b, l, rr) => ({ x: b.x - l, y: b.y, w: b.w + l + rr, h: b.h })
   L.clicks = [
     // Sunrise / sunset share the sky tile: each takes its half of the tile's height
-    await zone('sunrise', 'SUN_RISE', { x: M.sunGroup.x, y: M.skyTile.y, w: M.sunGroup.w, h: M.skyTile.h / 2 }, 0),
-    await zone('sunset', 'SUN_SET', { x: M.sunGroup.x, y: M.skyTile.y + M.skyTile.h / 2, w: M.sunGroup.w, h: M.skyTile.h / 2 }, 0),
+    // Sunrise + sunset column: one zone (the design's tap map), opens the sunrise/sunset page
+    await zone('sun', 'SUN_RISE', { x: M.sunGroup.x, y: M.skyTile.y, w: M.sunGroup.w, h: M.skyTile.h }, 0),
     await zone('battery', 'BATTERY', grow(M.batteryGroup, 6, 6), 8, 7),
     await zone('steps', 'STEP', M.stepsTile),
     await zone('heart', 'HEART', M.hrTile),
@@ -396,7 +396,7 @@ function moonSvg(i, n, size) {
     await zone('sleep', 'SLEEP', M.sleepTile),
     // weather covers the first two columns (current temp + high/low)
     await zone('weather', 'WEATHER_CURRENT', { x: M.skyTile.x, y: M.skyTile.y, w: M.sunGroup.x - M.skyTile.x, h: M.skyTile.h }, 0),
-    await zone('moon', 'MOON', { x: M.moon.x - 8, y: M.moon.y - 6, w: M.moon.w + 16, h: M.moon.h + 12 }, 0),
+    await zone('moon', 'MOON', { x: M.moon.x + M.moon.w / 2 - 22, y: M.moon.y + M.moon.h / 2 - 22, w: 44, h: 44 }, 0),
   ]
 
   // 5. Store icon / preview (Bip 6 preview size 266x307)

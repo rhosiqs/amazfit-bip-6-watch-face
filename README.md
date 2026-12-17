@@ -10,10 +10,11 @@ The design lives in Claude Design (canvas "Bip 6 watch face", artboards **Main**
 
 ## What is on the face
 
-- Status bar: Bluetooth (turns grey with a slash when disconnected), lock, Do Not Disturb (purple moon), sunrise, sunset, battery.
+- Status bar: Bluetooth (blue; red badge when disconnected), lock and Do Not Disturb (dim grey, lit when on), battery (green, orange below 25 %, red below 10 %).
+- Sky row above the date: weather now | high / low | sunrise / sunset. Moon phase sits above the seconds.
 - Date with year, Sunday-first weekday row with today highlighted.
 - Time with seconds and AM/PM (AM/PM hides itself when the watch is set to 24-hour).
-- Steps, heart rate, stress, PAI today / this week, calories, sleep duration, weather (now, low / high), moon phase.
+- Steps, heart rate, stress, PAI today / this week, calories, sleep duration.
 - AOD: time and "Wed, Dec 16" only.
 
 ## Tap targets
@@ -30,10 +31,10 @@ Zepp does not document which types actually open a page on each model, so the la
 | PAI | `PAI_WEEKLY` | PAI | Likely; some firmwares ignore it |
 | Calories | `CAL` | Activity | Common |
 | Sleep | `SLEEP` | Sleep | Needs on-watch test |
-| Weather | `WEATHER_CURRENT` | Weather | Common |
-| Moon | `MOON` | Weather / moon | Needs on-watch test |
+| Weather (now + high/low columns) | `WEATHER_CURRENT` | Weather | Common |
+| Moon (44×44 around the icon) | `MOON` | Weather / moon | Needs on-watch test |
 | Battery | `BATTERY` | Battery | Common |
-| Sunrise / sunset | `SUN_RISE` / `SUN_SET` | Weather / sun | Needs on-watch test |
+| Sunrise / sunset column | `SUN_RISE` | Weather / sun | Needs on-watch test |
 | BT / lock / DND icons, date, time | none | — | Zepp OS has no jump type for these |
 
 ## Install on the watch (needs your phone once)
