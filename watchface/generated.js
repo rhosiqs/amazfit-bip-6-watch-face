@@ -25,15 +25,15 @@ export const L = {
  },
  "status": {
   "bt": [
-   38,
+   48,
    23
   ],
   "lock": [
-   64,
+   74,
    23
   ],
   "dnd": [
-   90,
+   100,
    23
   ],
   "rise": {
@@ -47,13 +47,13 @@ export const L = {
    "w": 64
   },
   "battIcon": [
-   283,
+   273,
    22
   ],
   "batt": {
    "iw": 32,
    "ih": 20,
-   "right": 352,
+   "right": 342,
    "gap": 5,
    "iconY": 22,
    "base": 38
@@ -127,7 +127,7 @@ export const L = {
   {
    "name": "battery",
    "type": "BATTERY",
-   "x": 277,
+   "x": 267,
    "y": 15,
    "w": 81,
    "h": 34,
