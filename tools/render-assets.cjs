@@ -26,7 +26,7 @@ const FONT_FACES = ['500 12px "IBM Plex Mono"', '400 12px "IBM Plex Mono"', '500
 
 // Colors from the design (composed design system + Terry's per-icon colors)
 const C = {
-  ink: '#080808', statusDim: '#55534F', text: '#EDEBE7', dim: '#D4D1CB', mute: '#8A8781', mute2: '#A9A6A0', off: '#6E6B66',
+  ink: '#080808', statusDim: '#55534F', battG: '#8BD36A', battO: '#F5A524', battR: '#E5484D', text: '#EDEBE7', dim: '#D4D1CB', mute: '#8A8781', mute2: '#A9A6A0', off: '#6E6B66',
   amber: '#D6A64A', aod: '#A9A6A0', aodDate: '#8A8781',
 }
 
@@ -248,10 +248,10 @@ function moonSvg(i, n, size) {
   await svgShot(page, path.join(IMG, 'status/bt_off.png'),
     `<svg width="${BB}" height="${BB}" viewBox="0 0 ${BB} ${BB}"><rect width="${BB}" height="${BB}" rx="6" fill="#D23F3A"></rect><g transform="translate(3 3)">${lucide('bluetooth', '#FFFFFF', BB - 6, 2.3)}</g></svg>`, BB, BB)
 
-  // Battery icon, 21 fill levels (0, 5, ... 100 %); red at 10 % and below
+  // Battery icon, 21 fill levels (index = floor(percent / 5)): red below 10 %, orange below 25 %
   const BI = [Math.round(M.batteryIcon.w), Math.round(M.batteryIcon.h)]
   for (let lv = 0; lv <= 20; lv++) {
-    const col = lv <= 2 ? '#F0605A' : '#8BD36A'
+    const col = lv <= 1 ? C.battR : lv <= 4 ? C.battO : C.battG
     const fw = r1((16 * lv) / 20)
     const fill = fw > 0 ? `<rect x="3.5" y="4.5" width="${fw}" height="7" rx="1.2" fill="${col}" stroke="none"></rect>` : ''
     await svgShot(page, path.join(IMG, `battery/${lv}.png`),
@@ -316,16 +316,27 @@ function moonSvg(i, n, size) {
   F.aod = await renderFont(page, 'aod', { ...nunito(88, 500), color: C.aod, lh: 116, sx: aodSx, uniform: true, pad: 0, tokens: [...D, ':'] })
   F.date = await renderFont(page, 'date', { ...inter(30, 600), color: C.text, lh: 40, sx: dateSx, tokens: [...D, ...MONTHS, ' '] })
   F.dateG = await renderFont(page, 'dateG', { ...inter(30, 600), color: C.mute2, lh: 40, sx: dateSx, tokens: [...D, ',', ' '] })
-  F.aodDate = await renderFont(page, 'aodDate', { ...inter(44, 600), color: C.aodDate, lh: 56, ls: '0.02em', tokens: [...D, ...MONTHS, ...DAYS, ',', ' '] })
-  F.st = await renderFont(page, 'st', { ...plex(20), color: C.dim, lh: 24, uniform: true, pad: 0, tokens: [...D, ':', '--:--'] })
-  F.batt = await renderFont(page, 'batt', { ...inter(18, 400), color: C.text, lh: 24, tokens: [...D, '%', '-'] })
+  F.aodDate = await renderFont(page, 'aodDate', { ...inter(36, 600), color: C.aodDate, lh: 46, ls: '0.02em', tokens: [...D, ...MONTHS, ...DAYS, ',', ' '] })
+  F.st = await renderFont(page, 'st', { ...plex(21), color: C.dim, lh: 26, uniform: true, pad: 0, tokens: [...D, ':', '--:--'] })
+  // Battery % shares the icon's color: green >= 25 %, orange 10-24 %, red < 10 %
+  F.batt = await renderFont(page, 'batt', { ...inter(18, 400), color: C.battG, lh: 24, tokens: [...D, '%', '-'] })
+  F.battO = await renderFont(page, 'battO', { ...inter(18, 400), color: C.battO, lh: 24, tokens: [...D, '%', '-'] })
+  F.battR = await renderFont(page, 'battR', { ...inter(18, 400), color: C.battR, lh: 24, tokens: [...D, '%', '-'] })
   F.m22 = await renderFont(page, 'm22', { ...plex(26), color: C.dim, lh: 30, tokens: [...D, ',', '°', '-', ' '] })
-  F.m22u = await renderFont(page, 'm22u', { ...plex(32), color: C.dim, lh: 36, uniform: true, pad: 0, tokens: [...D, '°', '-', '--'] })
+  F.m22u = await renderFont(page, 'm22u', { ...plex(40), color: C.dim, lh: 44, uniform: true, pad: 0, tokens: [...D, '°', '-', '--'] })
   F.m32 = await renderFont(page, 'm32', { ...plex(40), color: C.dim, lh: 44, tokens: [...D, '-'] })
-  F.bpm = await renderFont(page, 'bpm', { ...inter(12, 600), color: C.mute, lh: 14, ls: '0.08em', tokens: ['BPM'] })
+  F.bpm = await renderFont(page, 'bpm', { ...inter(14, 600), color: C.mute2, lh: 16, ls: '0.08em', tokens: ['BPM'] })
   F.m17 = await renderFont(page, 'm17', { ...plex(21), color: C.dim, lh: 25, tokens: [...D, '-'] })
-  F.m11 = await renderFont(page, 'm11', { ...plex(13), color: C.mute, lh: 16, tokens: [...D, '/', 'h', 'm', ' '] })
-  F.m12g = await renderFont(page, 'm12g', { ...plex(20), color: C.mute2, lh: 24, uniform: true, pad: 0, tokens: [...D, '°', '-', '--'] })
+  F.m11 = await renderFont(page, 'm11', { ...plex(15), color: C.mute2, lh: 18, tokens: [...D, '/', 'h', 'm', ' '] })
+  F.m12g = await renderFont(page, 'm12g', { ...plex(21), color: C.mute2, lh: 26, uniform: true, pad: 0, tokens: [...D, '°', '-', '--'] })
+
+  // Narrow minus for the temperature: the design reserves 3 glyphs ("18°"), so a full-width
+  // Plex minus would push "-5°" into high/low. A 12px bar keeps -1..-9 inside the reserve.
+  {
+    const f = F.m22u, y = r1(f.b - 0.30 * 40)
+    await svgShot(page, path.join(IMG, 'f/m22u/minus.png'), `<svg width="16" height="${f.h}"><rect x="2" y="${y - 1.75}" width="12" height="3.5" rx="1" fill="${C.dim}"></rect></svg>`, 16, f.h)
+    f.minus = 'images/f/m22u/minus.png'
+  }
 
   // 4. Layout numbers (screen px; device design width is 390 so px() is 1:1)
   const R = Math.round
@@ -344,8 +355,8 @@ function moonSvg(i, n, size) {
   L.week = { x: R(M.dateSvg.x + WEEK_CLIP.x), y: R(M.dateSvg.y + WEEK_CLIP.y) }
   L.status = {
     bt: [R(M.bt.x), R(M.bt.y)], lock: [R(M.lock.x), R(M.lock.y)], dnd: [R(M.dnd.x), R(M.dnd.y)],
-    rise: { x: R(M.sunrise.x), y: yFor('st', M.sunrise.base), w: 62 },
-    set: { x: R(M.sunset.x), y: yFor('st', M.sunset.base), w: 62 },
+    rise: { x: R(M.sunrise.x), y: yFor('st', M.sunrise.base), w: 68 },
+    set: { x: R(M.sunset.x), y: yFor('st', M.sunset.base), w: 68 },
     battIcon: [R(M.batteryIcon.x), R(M.batteryIcon.y)],
     batt: { iw: BI[0], ih: BI[1], right: r1(M.batteryGroup.x + M.batteryGroup.w), gap: 5, iconY: R(M.batteryIcon.y), base: r1(M.battery.base) },
   }
@@ -358,9 +369,9 @@ function moonSvg(i, n, size) {
   L.sleep = { cx: tileCx('sleepTile'), base: r1(M.sleep.base) }
   L.weather = {
     iconX: W.iconX, iconY: W.iconY,
-    temp: { x: W.tempX, y: yFor('m22u', M.temp.base), w: 86 },
-    low: { x: W.lowX, y: yFor('m12g', M.low.base), w: 60 },
-    high: { x: W.highX, y: yFor('m12g', M.high.base), w: 60 },
+    temp: { x: W.tempX, y: yFor('m22u', M.temp.base), w: 100 },
+    low: { x: W.lowX, y: yFor('m12g', M.low.base), w: 64 },
+    high: { x: W.highX, y: yFor('m12g', M.high.base), w: 64 },
   }
   L.moon = [R(M.moon.x), R(M.moon.y)]
 
@@ -392,7 +403,7 @@ function moonSvg(i, n, size) {
 
   // 6. Write generated.js
   const fontsOut = {}
-  for (const [k, f] of Object.entries(FONTS)) fontsOut[k] = { dir: f.dir, h: f.h, b: r1(f.b), g: f.g }
+  for (const [k, f] of Object.entries(FONTS)) fontsOut[k] = { dir: f.dir, h: f.h, b: r1(f.b), g: f.g, ...(f.minus ? { minus: f.minus } : {}) }
   const js = `// Generated by tools/render-assets.cjs from design/*.html. Do not edit by hand.\n` +
     `export const FONTS = ${JSON.stringify(fontsOut)}\n` +
     `export const L = ${JSON.stringify(L, null, 1)}\n`

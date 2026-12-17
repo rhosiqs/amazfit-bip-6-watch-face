@@ -199,7 +199,7 @@ WatchFace({
     UI.createWidget(UI.widget.TEXT_IMG, {
       x: w.temp.x, y: w.temp.y, w: w.temp.w, h: FONTS.m22u.h,
       type: UI.data_type.WEATHER_CURRENT, font_array: digits('m22u'),
-      negative_image: glyph('m22u', '-'), invalid_image: glyph('m22u', '--'),
+      negative_image: FONTS.m22u.minus || glyph('m22u', '-'), invalid_image: glyph('m22u', '--'),
       unit_en: deg22, unit_sc: deg22, unit_tc: deg22, imperial_unit_en: deg22, imperial_unit_sc: deg22, imperial_unit_tc: deg22,
       h_space: 0, align_h: UI.align.LEFT, show_level: NORMAL,
     })
@@ -265,9 +265,9 @@ WatchFace({
     // Battery group is right-aligned to the design's right edge so "100%" never spills out.
     function drawBattery() {
       const v = Math.max(0, Math.min(100, Math.round(safe(() => battery.getCurrent(), 0))))
-      const segs = [['batt', v + '%']]
+      const segs = [[v < 10 ? 'battR' : v < 25 ? 'battO' : 'batt', v + '%']]
       const x0 = st.batt.right - measure(segs) - st.batt.gap - st.batt.iw
-      battIcon.setProperty(UI.prop.MORE, { x: Math.round(x0), y: st.batt.iconY, w: st.batt.iw, h: st.batt.ih, src: 'images/battery/' + Math.round(v / 5) + '.png' })
+      battIcon.setProperty(UI.prop.MORE, { x: Math.round(x0), y: st.batt.iconY, w: st.batt.iw, h: st.batt.ih, src: 'images/battery/' + Math.min(20, Math.max(0, Math.floor(v / 5))) + '.png' })
       lines.batt.draw(segs, x0 + st.batt.iw + st.batt.gap, st.batt.base)
     }
     function drawSteps() {
