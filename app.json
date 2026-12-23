@@ -4,7 +4,7 @@
     "appId": 1142093,
     "appName": "Night Ledger",
     "appType": "watchface",
-    "version": { "code": 8, "name": "1.0.7" },
+    "version": { "code": 9, "name": "1.0.8" },
     "icon": "icon.png",
     "vender": "rhosiqs",
     "description": "Night Ledger: dark data watch face for Amazfit Bip 6"
