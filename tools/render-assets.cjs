@@ -113,7 +113,8 @@ async function renderFont(page, name, spec) {
     let iw, left
     if (spec.uniform) {
       iw = /\d/.test(tok) ? uniformW : Math.round(m.w)
-      left = (iw - m.w) / 2
+      // letter-spacing sits after each glyph; split it so tightened glyphs stay centred in their cell
+      left = (iw - m.w) / 2 + (parseFloat(spec.ls || 0) * (spec.sx || 1)) / 2
     } else {
       iw = Math.ceil(m.w) + pad * 2
       left = pad
@@ -305,13 +306,16 @@ function moonSvg(i, n, size) {
   const inter = (size, weight) => ({ family: 'Inter', size, weight })
   const plex = (size) => ({ family: "'IBM Plex Mono'", size, weight: 500 })
 
-  const timeSx = 256 / (await widthOf(nunito(112, 600), '10:08'))
+  // Hours and minutes use the seconds' horizontal scale, so both have the same letterforms;
+  // the width is fitted with letter-spacing instead of squeezing the glyphs.
   const secSx = 52 / (await widthOf(nunito(40, 600), '42'))
+  const timeSx = secSx
+  const TIME_LS = -3.14
   const aodSx = 296 / (await widthOf(nunito(108, 500), '10:08'))
   const dateSx = 186 / (await widthOf(inter(30, 600), 'Dec 16, 2026'))
 
   const F = {}
-  F.time = await renderFont(page, 'time', { ...nunito(112, 600), color: C.text, lh: 146, sx: timeSx, uniform: true, pad: 0, tokens: [...D, ':'] })
+  F.time = await renderFont(page, 'time', { ...nunito(96, 600), ls: TIME_LS + 'px', color: C.text, lh: 126, sx: timeSx, uniform: true, pad: 0, tokens: [...D, ':'] })
   F.sec = await renderFont(page, 'sec', { ...nunito(40, 600), color: C.amber, lh: 54, sx: secSx, uniform: true, pad: 0, tokens: D })
   F.aod = await renderFont(page, 'aod', { ...nunito(108, 500), color: C.aod, lh: 142, sx: aodSx, uniform: true, pad: 0, tokens: [...D, ':'] })
   F.date = await renderFont(page, 'date', { ...inter(30, 600), color: C.text, lh: 40, sx: dateSx, tokens: [...D, ...MONTHS, ' '] })
@@ -345,7 +349,7 @@ function moonSvg(i, n, size) {
   const yFor = (font, base) => R(base - F[font].b)
   const L = {}
   L.time = {
-    hx: R(M.time.ax), hy: yFor('time', M.time.base),
+    hx: R(M.time.ax - (TIME_LS * timeSx) / 2), hy: yFor('time', M.time.base),
     sx: R(M.seconds.ax - 2 * F.sec.g['0'][1]), sy: yFor('sec', M.seconds.base),
     ampmX: R(M.am.ax - 2), ampmY: R(M.am.base - 16),
   }
