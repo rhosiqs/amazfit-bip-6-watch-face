@@ -322,7 +322,7 @@ function moonSvg(i, n, size) {
   F.aod = await renderFont(page, 'aod', { ...nunito(108, 500), color: C.aod, lh: 142, sx: aodSx, uniform: true, pad: 0, tokens: [...D, ':'] })
   F.date = await renderFont(page, 'date', { ...inter(28, 600), color: C.text, lh: 38, sx: dateSx, tokens: [...D, ...MONTHS, ' '] })
   F.dateG = await renderFont(page, 'dateG', { ...inter(28, 600), color: C.mute2, lh: 38, sx: dateSx, tokens: [',', ' '] })
-  F.year = await renderFont(page, 'year', { ...inter(22, 600), color: C.mute2, lh: 30, tokens: D })
+  F.year = await renderFont(page, 'year', { ...inter(24, 600), color: C.mute2, lh: 32, tokens: D })
   F.aodDate = await renderFont(page, 'aodDate', { ...inter(36, 600), color: C.aodDate, lh: 46, ls: '0.02em', tokens: [...D, ...MONTHS, ...DAYS, ',', ' '] })
   F.st = await renderFont(page, 'st', { ...plex(22), color: C.dim, lh: 26, uniform: true, pad: 0, tokens: [...D, ':', '--:--'] })
   // Battery % shares the icon's color: green >= 25 %, orange 10-24 %, red < 10 %
