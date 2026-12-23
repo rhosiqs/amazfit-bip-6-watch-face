@@ -259,7 +259,7 @@ WatchFace({
       const m = time.getMonth() // 1-12
       const d = time.getDate()
       const wd = time.getDay() // 1 = Monday
-      lines.date.draw([['date', MONTHS[m - 1] + ' ' + d], ['dateG', ', ' + y]], L.date.x, L.date.base)
+      lines.date.draw([['date', MONTHS[m - 1] + ' ' + d], ['dateG', ', '], ['year', String(y)]], L.date.x, L.date.base)
       center(lines.aodDate, [['aodDate', DAYS[wd - 1] + ', ' + MONTHS[m - 1] + ' ' + d]], L.aod.dateCx, L.aod.dateBase)
     }
     // Battery group is right-aligned to the design's right edge so "100%" never spills out.
@@ -303,7 +303,7 @@ WatchFace({
       safe(() => sleep.updateInfo(), 0)
       const mins = safe(() => sleep.getInfo().totalTime, 0)
       const segs = mins > 0
-        ? [['m17', String(Math.floor(mins / 60))], ['m11', 'h '], ['m17', String(mins % 60)], ['m11', 'm']]
+        ? [['m17', String(Math.floor(mins / 60))], ['m11', 'h'], ['m17', String(mins % 60)], ['m11', 'm']]
         : [['m17', '--']]
       center(lines.sleep, segs, L.sleep.cx, L.sleep.base)
     }

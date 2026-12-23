@@ -58,6 +58,7 @@ npm install
 node tools/render-assets.cjs   # re-measure design/*.html, regenerate assets/ and watchface/generated.js
 node tools/simulate.cjs        # offline render of the face -> docs/sim-*.png, compare with design
 zeus build                     # dist/*.zab
+node tools/check-package.cjs dist/<file>.zab   # run before every store upload
 ```
 
 `tools/render-assets.cjs` and `tools/simulate.cjs` need Playwright with Chromium and access to Google Fonts.
@@ -72,7 +73,7 @@ How it is built:
 Known limits:
 
 - Weather numbers are system widgets at fixed positions matching the design; a current temperature of −10 °C or colder next to a two-digit low would crowd the "/ low" text.
-- Building in an offline sandbox needs a device cache at `~/.zepp/.zeus_devices`; normal machines download it automatically.
+- `zeus build` picks the image format from the chip name in Zepp's device list (`upload-cdn.zepp.com`, cached in `~/.zepp/.zeus_devices`); the Bip 6 is `ZPS`. Never hand-write that cache: an unknown chip name silently produces images the store review shows as slanted stripes (this is why 1.0.6 was rejected). `tools/check-package.cjs` catches it.
 
 ## License
 

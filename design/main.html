@@ -14,91 +14,83 @@ svg{flex-shrink:0}
 </style>
 </head>
 <body>
-<div style="position: relative; width: 390px; height: 450px; box-sizing: border-box; border-radius: 86px; overflow: hidden; background: #080808; color: #EDEBE7; font-family: Inter, system-ui, sans-serif; padding: 20px 16px 34px; display: flex; flex-direction: column; justify-content: space-between" data-k="screen">
+<div style="position: relative; width: 390px; height: 450px; box-sizing: border-box; border-radius: 86px; overflow: hidden; background: #080808; color: #EDEBE7; font-family: Inter, system-ui, sans-serif; padding: 20px 16px 32px; display: flex; flex-direction: column; justify-content: space-between" data-k="screen">
 
 <svg aria-hidden="true" width="14" height="8" viewBox="0 0 14 8" style="position: absolute; top: 6px; left: 188px" fill="none" stroke="#55534F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 7l6-6 6 6"></path></svg>
 <svg aria-hidden="true" width="14" height="8" viewBox="0 0 14 8" style="position: absolute; bottom: 6px; left: 188px" fill="none" stroke="#55534F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 1l6 6 6-6"></path></svg>
 
-<div style="display: flex; align-items: center; justify-content: space-between; height: 24px; padding: 0 32px; color: #D4D1CB; font-family: 'IBM Plex Mono', monospace; font-size: 15px; line-height: 18px; font-weight: 500; white-space: nowrap" data-k="statusbar">
-<div style="display: flex; align-items: center; gap: 8px" data-k="statusIcons">
-<svg role="img" aria-label="Bluetooth connected" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5E8FE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-k="bt"><path d="m7 7 10 10-5 5V2l5 5L7 17"></path></svg>
-<svg role="img" aria-label="Locked" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4FC3D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-k="lock" data-dyn><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
-<svg role="img" aria-label="Do not disturb on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B48EE6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-k="dnd" data-dyn><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+<div style="display: flex; align-items: center; justify-content: space-between; height: 26px; padding: 0 32px; white-space: nowrap" data-k="statusbar">
+<div style="display: flex; align-items: center; gap: 9px" data-k="statusIcons">
+<svg role="img" aria-label="Bluetooth connected" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5E8FE0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-k="bt"><path d="m7 7 10 10-5 5V2l5 5L7 17"></path></svg>
+<svg role="img" aria-label="Locked" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4FC3D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-k="lock" data-dyn><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+<svg role="img" aria-label="Do not disturb on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B48EE6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-k="dnd" data-dyn><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
 </div>
-<div style="display: flex; align-items: center; gap: 5px" data-k="batteryGroup">
-<svg role="img" aria-label="Battery" width="32" height="20" viewBox="0 0 26 16" fill="none" stroke="#8BD36A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-k="batteryIcon" data-dyn><rect x="1" y="2" width="21" height="12" rx="3"></rect><path d="M24.5 6.5v3"></path><rect x="3.5" y="4.5" width="13" height="7" rx="1.2" fill="#8BD36A" stroke="none" data-k="batteryFill" data-dyn></rect></svg>
-<span style="font-size: 18px; font-weight: 400; color: #EDEBE7" data-k="battery" data-dyn data-text>82%</span>
+<div style="display: flex; align-items: center; gap: 6px" data-k="batteryGroup">
+<svg role="img" aria-label="Battery" width="34" height="21" viewBox="0 0 26 16" fill="none" stroke="#8BD36A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" data-k="batteryIcon" data-dyn><rect x="1" y="2" width="21" height="12" rx="3"></rect><path d="M24.5 6.5v3"></path><rect x="3.5" y="4.5" width="13" height="7" rx="1.2" fill="#8BD36A" stroke="none" data-k="batteryFill" data-dyn></rect></svg>
+<span style="font-size: 22px; line-height: 26px; font-weight: 400; color: #8BD36A" data-k="battery" data-dyn data-text>82%</span>
 </div>
 </div>
 
-<div style="display: grid; grid-template-columns: 1.15fr 0.85fr 1fr; align-items: stretch; height: 60px; box-sizing: border-box; background: #101420; border-radius: 14px; color: #D4D1CB; white-space: nowrap" data-k="skyTile">
+<div style="display: grid; grid-template-columns: 1.1fr 0.85fr 1.05fr; height: 62px; box-sizing: border-box; background: #101420; border-radius: 14px; color: #D4D1CB; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-weight: 500" data-k="skyTile">
 <div style="display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 0" data-k="weatherTile">
 <svg role="img" aria-label="Partly cloudy" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#F4D35E" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-k="weatherIcon" data-dyn><path d="M12 2v2"></path><path d="m4.9 4.9 1.4 1.4"></path><path d="M20 12h2"></path><path d="m19.1 4.9-1.4 1.4"></path><path d="M15.9 12.7a4 4 0 0 0-5.9-4.1"></path><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"></path></svg>
-<span style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 28px; line-height: 32px" data-k="temp" data-dyn data-text>18°</span>
+<span style="font-size: 26px; line-height: 30px" data-k="temp" data-dyn data-text>18°</span>
 </div>
-<div style="display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 0; border-left: 1px solid #232A3B; flex-direction: column; gap: 2px; align-items: flex-start; padding-left: 14px; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 20px; line-height: 24px">
+<div style="display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; min-width: 0; border-left: 1px solid #232A3B; padding-left: 14px; font-size: 22px; line-height: 26px">
 <span style="display: flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" fill="#E58A6A"><path d="M5 1 9 8H1Z"></path></svg><span data-k="high" data-dyn data-text>21°</span></span>
 <span style="display: flex; align-items: center; gap: 6px; color: #A9A6A0"><svg aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" fill="#7FA6E0"><path d="M5 9 1 2h8Z"></path></svg><span data-k="low" data-dyn data-text>12°</span></span>
 </div>
-<div style="display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 0; border-left: 1px solid #232A3B; flex-direction: column; gap: 2px; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 20px; line-height: 24px" data-k="sunGroup">
-<div style="display: flex; align-items: center; gap: 6px" data-k="sunriseGroup">
-<svg role="img" aria-label="Sunrise" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2B45A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-k="sunriseIcon"><path d="M12 2v7"></path><path d="m8 5 4-4 4 4"></path><path d="M16 18a4 4 0 0 0-8 0"></path><path d="M2 18h3"></path><path d="M19 18h3"></path><path d="M2 22h20"></path></svg>
-<span data-k="sunrise" data-dyn data-text>06:42</span>
-</div>
-<div style="display: flex; align-items: center; gap: 6px" data-k="sunsetGroup">
-<svg role="img" aria-label="Sunset" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F08A5D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-k="sunsetIcon"><path d="M12 9V2"></path><path d="m16 5-4 4-4-4"></path><path d="M16 18a4 4 0 0 0-8 0"></path><path d="M2 18h3"></path><path d="M19 18h3"></path><path d="M2 22h20"></path></svg>
-<span data-k="sunset" data-dyn data-text>17:21</span>
-</div>
+<div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; border-left: 1px solid #232A3B; font-size: 22px; line-height: 26px" data-k="sunGroup">
+<div style="display: flex; align-items: center; gap: 6px"><svg role="img" aria-label="Sunrise" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F2B45A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-k="sunriseIcon"><path d="M12 2v7"></path><path d="m8 5 4-4 4 4"></path><path d="M16 18a4 4 0 0 0-8 0"></path><path d="M2 18h3"></path><path d="M19 18h3"></path><path d="M2 22h20"></path></svg><span data-k="sunrise" data-dyn data-text>06:42</span></div>
+<div style="display: flex; align-items: center; gap: 6px"><svg role="img" aria-label="Sunset" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F08A5D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-k="sunsetIcon"><path d="M12 9V2"></path><path d="m16 5-4 4-4-4"></path><path d="M16 18a4 4 0 0 0-8 0"></path><path d="M2 18h3"></path><path d="M19 18h3"></path><path d="M2 22h20"></path></svg><span data-k="sunset" data-dyn data-text>17:21</span></div>
 </div>
 </div>
 
-<svg role="img" aria-label="Wednesday, Dec 16, 2026" width="358" height="40" viewBox="0 0 358 40" style="display: block; overflow: visible" data-k="dateSvg">
-<text x="4" y="31" textLength="186" lengthAdjust="spacingAndGlyphs" fill="#EDEBE7" style="font-family: Inter, system-ui, sans-serif; font-size: 30px; font-weight: 600" data-k="date" data-dyn>Dec 16<tspan fill="#A9A6A0">, 2026</tspan></text>
+<svg role="img" aria-label="Date and weekday" width="358" height="38" viewBox="0 0 358 38" style="display: block; overflow: visible" data-k="dateSvg">
+<text x="4" y="30" textLength="97" lengthAdjust="spacingAndGlyphs" fill="#EDEBE7" style="font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 28px" data-k="date" data-dyn>Dec 16<tspan fill="#A9A6A0">,</tspan></text>
+<text x="108.3" y="30" fill="#A9A6A0" style="font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 24px" data-k="year" data-dyn>2026</text>
 <g data-k="weekRow" data-dyn>
-<text x="218" y="31" text-anchor="middle" fill="#8A8781" style="font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 600">S</text><text x="239" y="31" text-anchor="middle" fill="#8A8781" style="font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 600">M</text><text x="260" y="31" text-anchor="middle" fill="#8A8781" style="font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 600">T</text><text x="281" y="31" text-anchor="middle" fill="#EDEBE7" style="font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 600">W</text><text x="302" y="31" text-anchor="middle" fill="#8A8781" style="font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 600">T</text><text x="323" y="31" text-anchor="middle" fill="#8A8781" style="font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 600">F</text><text x="344" y="31" text-anchor="middle" fill="#8A8781" style="font-family: Inter, system-ui, sans-serif; font-size: 16px; font-weight: 600">S</text>
-<rect x="274" y="36" width="14" height="2" rx="1" fill="#D6A64A"></rect>
+<text x="196.2" y="30" text-anchor="middle" fill="#8A8781" style="font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 22px">S</text><text x="222.4" y="30" text-anchor="middle" fill="#8A8781" style="font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 22px">M</text><text x="248.9" y="30" text-anchor="middle" fill="#8A8781" style="font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 22px">T</text><text x="277.1" y="30" text-anchor="middle" fill="#EDEBE7" style="font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 22px">W</text><text x="305.5" y="30" text-anchor="middle" fill="#8A8781" style="font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 22px">T</text><text x="328.0" y="30" text-anchor="middle" fill="#8A8781" style="font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 22px">F</text><text x="350" y="30" text-anchor="middle" fill="#8A8781" style="font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 22px">S</text>
+<rect x="269.1" y="35" width="16" height="2" rx="1" fill="#D6A64A"></rect>
 </g>
 </svg>
 
-<svg role="img" aria-label="10:08:42 AM" width="358" height="100" viewBox="0 0 358 100" style="display: block; overflow: visible" data-k="timeSvg">
-<text x="2" y="46" textLength="24" lengthAdjust="spacingAndGlyphs" fill="#D6A64A" style="font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: 600" data-k="am" data-dyn>AM</text>
-<text x="2" y="70" textLength="24" lengthAdjust="spacingAndGlyphs" fill="#6E6B66" style="font-family: Inter, system-ui, sans-serif; font-size: 15px; font-weight: 600" data-k="pm" data-dyn>PM</text>
-<text x="34" y="92" textLength="256" lengthAdjust="spacingAndGlyphs" fill="#EDEBE7" style="font-family: Nunito, 'IBM Plex Mono', sans-serif; font-size: 112px; font-weight: 600" data-k="time" data-dyn>10:08</text>
-<text x="356" y="92" text-anchor="end" textLength="52" lengthAdjust="spacingAndGlyphs" fill="#D6A64A" style="font-family: Nunito, 'IBM Plex Mono', sans-serif; font-size: 40px; font-weight: 600" data-k="seconds" data-dyn>42</text>
-<svg x="316" y="10" role="img" aria-label="Moon phase, waxing gibbous" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D7D3F5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-k="moon" data-dyn><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 1 0 18a4.5 9 0 0 1 0-18Z" fill="#D7D3F5" stroke="none"></path></svg>
+<svg role="img" aria-label="10:08:42 AM" width="358" height="76" viewBox="0 0 358 76" style="display: block; overflow: visible" data-k="timeSvg">
+<text x="40.3" y="72" textLength="257.2" lengthAdjust="spacingAndGlyphs" fill="#EDEBE7" style="font-family: Nunito, 'IBM Plex Mono', sans-serif; font-size: 96px; font-weight: 600; letter-spacing: -3.14px" data-k="time" data-dyn>10:08</text>
+<text x="-2" y="26" fill="#D6A64A" style="font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 22px" data-k="am" data-dyn>AM</text>
+<text x="-2" y="65" fill="#6E6B66" style="font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 22px" data-k="pm" data-dyn>PM</text>
+<text x="358" y="72" text-anchor="end" textLength="52" lengthAdjust="spacingAndGlyphs" fill="#D6A64A" style="font-family: Nunito, 'IBM Plex Mono', sans-serif; font-size: 40px; font-weight: 600" data-k="seconds" data-dyn>42</text>
+<svg x="318" y="0" role="img" aria-label="Moon phase, waxing gibbous" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D7D3F5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-k="moon" data-dyn><circle cx="12" cy="12" r="9"></circle><path d="M12 3a9 9 0 0 1 0 18a4.5 9 0 0 1 0-18Z" fill="#D7D3F5" stroke="none"></path></svg>
 </svg>
 
-<div style="display: flex; gap: 8px; height: 60px; color: #D4D1CB" data-k="row1">
-<div style="min-width: 0; box-sizing: border-box; background: #181818; border-radius: 14px; display: flex; align-items: center; justify-content: center; width: 160px; flex: 0 0 auto; padding: 0 10px; gap: 8px; white-space: nowrap" data-k="stepsTile">
+<div style="display: flex; gap: 8px; height: 58px; color: #D4D1CB; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-weight: 500">
+<div style="min-width: 0; box-sizing: border-box; background: #181818; border-radius: 14px; display: flex; align-items: center; justify-content: center; width: 158px; flex: 0 0 auto; gap: 8px" data-k="stepsTile">
 <svg role="img" aria-label="Steps" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#6FBF73" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-k="stepsIcon" data-dyn><path d="M4 16v-2.4C4 11.5 3 10.5 3 8c0-2.7 1.5-6 4.5-6C9.4 2 10 3.8 10 5.5c0 3.1-2 5.7-2 8.7V16a2 2 0 1 1-4 0Z"></path><path d="M20 20v-2.4c0-2.1 1-3.1 1-5.6 0-2.7-1.5-6-4.5-6-1.9 0-2.5 1.8-2.5 3.5 0 3.1 2 5.7 2 8.7V20a2 2 0 1 0 4 0Z"></path></svg>
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 26px; line-height: 30px; font-weight: 500" data-k="steps" data-dyn data-text>8,432</span>
+<span style="font-size: 26px; line-height: 30px" data-k="steps" data-dyn data-text>8,432</span>
 </div>
-<div style="min-width: 0; box-sizing: border-box; background: #181818; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex: 1 1 0; padding: 0 12px; gap: 10px; white-space: nowrap" data-k="hrTile">
+<div style="min-width: 0; box-sizing: border-box; background: #181818; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex: 1 1 0; gap: 9px" data-k="hrTile">
 <svg role="img" aria-label="Heart rate" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#F0605A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-k="hrIcon" data-dyn><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"></path><path d="M5 11h3l1.5-2.5 2.5 5 1.5-2.5H19"></path></svg>
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 40px; line-height: 44px; font-weight: 500" data-k="hr" data-dyn data-text>72</span>
-<span style="font-size: 14px; line-height: 16px; font-weight: 600; letter-spacing: 0.08em; color: #A9A6A0; margin-top: 12px" data-k="bpm" data-dyn data-text>BPM</span>
+<span style="font-size: 36px; line-height: 40px" data-k="hr" data-dyn data-text>72</span>
+<span style="font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 22px; line-height: 26px; color: #A9A6A0; margin-top: 8px" data-k="bpm" data-dyn data-text>BPM</span>
 </div>
 </div>
 
-<div style="display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.05fr) minmax(0, 0.8fr) minmax(0, 1.05fr); grid-template-rows: minmax(0, 1fr); gap: 8px; height: 62px; white-space: nowrap; color: #D4D1CB" data-k="grid">
-<div style="min-width: 0; box-sizing: border-box; background: #181818; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px; padding: 6px" data-k="stressTile">
-<svg role="img" aria-label="Stress" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E879B8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 19a10 10 0 1 1 17.4 0"></path><path d="m12 14 4-4"></path></svg>
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 21px; line-height: 25px; font-weight: 500" data-k="stress" data-dyn data-text>28</span>
+<div style="display: flex; gap: 8px; height: 64px; white-space: nowrap; color: #D4D1CB">
+<div style="min-width: 0; box-sizing: border-box; background: #181818; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 3px; width: 60px; flex: 0 0 auto" data-k="stressTile">
+<svg role="img" aria-label="Stress" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E879B8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.3 19a10 10 0 1 1 17.4 0"></path><path d="m12 14 4-4"></path></svg>
+<span style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 22px; line-height: 26px" data-k="stress" data-dyn data-text>28</span>
 </div>
-<div style="min-width: 0; box-sizing: border-box; background: #181818; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px; padding: 6px" data-k="paiTile">
-<div style="display: flex; align-items: center; gap: 4px">
-<svg role="img" aria-label="PAI" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2FD3A6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1-8.6 6.3"></path><path d="m13 7-3 5h4l-3 5"></path></svg>
-<span style="font-size: 13px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; color: #A9A6A0">PAI</span>
+<div style="min-width: 0; box-sizing: border-box; background: #181818; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 3px; width: 106px; flex: 0 0 auto" data-k="paiTile">
+<div style="display: flex; align-items: center; gap: 4px"><svg role="img" aria-label="PAI" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2FD3A6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 1-8.6 6.3"></path><path d="m13 7-3 5h4l-3 5"></path></svg><span style="font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 22px; line-height: 24px; color: #A9A6A0">PAI</span></div>
+<span style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 22px; line-height: 26px" data-k="pai" data-dyn data-text>45<span style="color: #A9A6A0">/112</span></span>
 </div>
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 21px; line-height: 25px; font-weight: 500" data-k="pai" data-dyn data-text>45<span style="font-size: 15px; color: #A9A6A0" data-k="paiWeek">/112</span></span>
+<div style="min-width: 0; box-sizing: border-box; background: #181818; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 3px; width: 70px; flex: 0 0 auto" data-k="calTile">
+<svg role="img" aria-label="Calories" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF8A3D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5Z"></path></svg>
+<span style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 22px; line-height: 26px" data-k="cal" data-dyn data-text>412</span>
 </div>
-<div style="min-width: 0; box-sizing: border-box; background: #181818; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px; padding: 6px" data-k="calTile">
-<svg role="img" aria-label="Calories" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF8A3D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5Z"></path></svg>
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 21px; line-height: 25px; font-weight: 500" data-k="cal" data-dyn data-text>412</span>
-</div>
-<div style="min-width: 0; box-sizing: border-box; background: #181818; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 4px; padding: 6px" data-k="sleepTile">
-<svg role="img" aria-label="Sleep" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7C8CF8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"></path><path d="M2 8h18a2 2 0 0 1 2 2v10"></path><path d="M2 17h20"></path><path d="M6 8v9"></path></svg>
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 21px; line-height: 25px; font-weight: 500" data-k="sleep" data-dyn data-text>7<span style="font-size: 15px; color: #A9A6A0">h </span>32<span style="font-size: 15px; color: #A9A6A0">m</span></span>
+<div style="min-width: 0; box-sizing: border-box; background: #181818; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 3px; width: 98px; flex: 0 0 auto" data-k="sleepTile">
+<svg role="img" aria-label="Sleep" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7C8CF8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"></path><path d="M2 8h18a2 2 0 0 1 2 2v10"></path><path d="M2 17h20"></path><path d="M6 8v9"></path></svg>
+<span style="font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 22px; line-height: 26px" data-k="sleep" data-dyn data-text>7<span style="color: #A9A6A0">h</span>32<span style="color: #A9A6A0">m</span></span>
 </div>
 </div>
 </div>
