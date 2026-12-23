@@ -238,6 +238,8 @@ function moonSvg(i, n, size) {
     }
     return o
   })
+  // Weekday letter centres: the design spaces them by equal gaps, not equal pitch
+  const WEEK_X = await page.evaluate(() => [...document.querySelectorAll('[data-k="weekRow"] text')].map((t) => parseFloat(t.getAttribute('x'))))
   const SI = Math.round(M.stepsIcon.w), HI = Math.round(M.hrIcon.w), STI = Math.round(M.bt.w)
   await svgShot(page, path.join(IMG, 'icon/steps.png'), iconMarkup.stepsIcon, SI, SI)
   await svgShot(page, path.join(IMG, 'icon/hr.png'), iconMarkup.hrIcon, HI, HI)
@@ -265,11 +267,11 @@ function moonSvg(i, n, size) {
 
   // Weekday row, Sunday first. IMG_WEEK wants Monday..Sunday.
   const letters = ['S', 'M', 'T', 'W', 'T', 'F', 'S']
-  const WEEK_CLIP = { x: 199, y: 8, w: 160, h: 30 } // in date-svg coordinates
+  const WEEK_CLIP = { x: 184, y: 8, w: 176, h: 30 } // in date-svg coordinates
   for (let d = 0; d < 7; d++) {
     const sunIdx = (d + 1) % 7 // Monday(0)->1 ... Sunday(6)->0
-    const t = letters.map((L, i) => `<text x="${211 + 23 * i - WEEK_CLIP.x}" y="${30 - WEEK_CLIP.y}" text-anchor="middle" fill="${i === sunIdx ? C.text : C.mute}" style="font-family: Inter, sans-serif; font-size: 22px; font-weight: 600">${L}</text>`).join('')
-    const u = `<rect x="${211 + 23 * sunIdx - 8 - WEEK_CLIP.x}" y="${35 - WEEK_CLIP.y}" width="16" height="2" rx="1" fill="${C.amber}"></rect>`
+    const t = letters.map((L, i) => `<text x="${r1(WEEK_X[i] - WEEK_CLIP.x)}" y="${30 - WEEK_CLIP.y}" text-anchor="middle" fill="${i === sunIdx ? C.text : C.mute}" style="font-family: Inter, sans-serif; font-size: 22px; font-weight: 600">${L}</text>`).join('')
+    const u = `<rect x="${r1(WEEK_X[sunIdx] - 8 - WEEK_CLIP.x)}" y="${35 - WEEK_CLIP.y}" width="16" height="2" rx="1" fill="${C.amber}"></rect>`
     await page.setContent(`<html><head>${FONT_LINK}<style>body{margin:0;background:transparent}</style></head><body><svg width="${WEEK_CLIP.w}" height="${WEEK_CLIP.h}" style="display:block;overflow:visible">${t}${u}</svg></body></html>`)
     await loadFonts(page)
     await page.screenshot({ path: path.join(IMG, `week/${d}.png`), omitBackground: true, clip: { x: 0, y: 0, width: WEEK_CLIP.w, height: WEEK_CLIP.h } })
@@ -277,11 +279,11 @@ function moonSvg(i, n, size) {
   // AM / PM stack (active amber, inactive grey)
   for (const which of ['am', 'pm']) {
     const ac = (k) => (k === which ? C.amber : C.off)
-    await page.setContent(`<html><head>${FONT_LINK}<style>body{margin:0;background:transparent}</style></head><body><svg width="40" height="50" style="display:block;overflow:visible">
+    await page.setContent(`<html><head>${FONT_LINK}<style>body{margin:0;background:transparent}</style></head><body><svg width="40" height="74" style="display:block;overflow:visible">
       <text x="1" y="18" fill="${ac('am')}" style="font-family: Inter, sans-serif; font-size: 22px; font-weight: 600">AM</text>
-      <text x="1" y="46" fill="${ac('pm')}" style="font-family: Inter, sans-serif; font-size: 22px; font-weight: 600">PM</text></svg></body></html>`)
+      <text x="1" y="${r1(18 + M.pm.base - M.am.base)}" fill="${ac('pm')}" style="font-family: Inter, sans-serif; font-size: 22px; font-weight: 600">PM</text></svg></body></html>`)
     await loadFonts(page)
-    await page.screenshot({ path: path.join(IMG, `time/${which}.png`), omitBackground: true, clip: { x: 0, y: 0, width: 40, height: 50 } })
+    await page.screenshot({ path: path.join(IMG, `time/${which}.png`), omitBackground: true, clip: { x: 0, y: 0, width: 40, height: 74 } })
   }
 
   // Press-feedback images for the tap zones (subtle light overlay in the tile's shape)
